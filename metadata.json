@@ -1,0 +1,6 @@
+{
+  "name": "Revista Editorial - Showcase & Visor",
+  "description": "Plataforma web editorial y visor interactivo para presentar publicaciones impresas y revistas digitales, con visor de pliegos y soporte para PDFs.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
