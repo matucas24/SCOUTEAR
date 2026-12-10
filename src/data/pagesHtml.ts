@@ -118,6 +118,16 @@ const SITE_FOOTER_CSS = `
       color: #ADC8E6;
     }
 
+    .footer-bottom a {
+      color: var(--celeste);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .footer-bottom a:hover {
+      text-decoration: underline;
+    }
+
     @media (min-width: 680px) {
       .footer-scoutear {
         padding: 26px 24px 20px;
@@ -141,15 +151,14 @@ const SITE_FOOTER_HTML = `    <footer class="footer-scoutear" aria-label="Inform
           </p>
           <p class="footer-meta">
             <strong>Dirección, Redacción, Edición y Diseño:</strong> Matías Bocchicchio<br>
-            Proyecto de Habilitación Profesional I · Universidad de Belgrano · Buenos Aires, Argentina
+            Buenos Aires, Argentina
           </p>
         </div>
 
         <div>
           <div class="footer-redes-titulo">Seguinos fuera de la web y la revista</div>
           <div class="footer-social-grid">
-            <!-- TODO: reemplazar [COMPLETAR] por la URL de Instagram de SCOUTEAR -->
-            <a href="[COMPLETAR]" target="_blank" rel="noopener" class="footer-social-link">
+            <a href="https://www.instagram.com/scoutear_revista/" target="_blank" rel="noopener" class="footer-social-link">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
                 <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
@@ -158,27 +167,7 @@ const SITE_FOOTER_HTML = `    <footer class="footer-scoutear" aria-label="Inform
               <span>Instagram</span>
             </a>
 
-            <!-- TODO: reemplazar [COMPLETAR] por la URL de Spotify de SCOUTEAR -->
-            <a href="[COMPLETAR]" target="_blank" rel="noopener" class="footer-social-link">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="10"></circle>
-                <path d="M7.5 9.8c3.2-1 6.8-.8 9.6.7"></path>
-                <path d="M8.3 13c2.6-.7 5.5-.5 7.8.6"></path>
-                <path d="M9.2 16c1.9-.5 4-.3 5.7.5"></path>
-              </svg>
-              <span>Spotify</span>
-            </a>
-
-            <!-- TODO: reemplazar [COMPLETAR] por la URL de TikTok de SCOUTEAR -->
-            <a href="[COMPLETAR]" target="_blank" rel="noopener" class="footer-social-link">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path>
-              </svg>
-              <span>TikTok</span>
-            </a>
-
-            <!-- TODO: reemplazar [COMPLETAR] por la URL de YouTube de SCOUTEAR -->
-            <a href="[COMPLETAR]" target="_blank" rel="noopener" class="footer-social-link">
+            <a href="https://www.youtube.com/channel/UCysdUHHjwsV3RuZhrVO3-cA" target="_blank" rel="noopener" class="footer-social-link">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path>
                 <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" fill="currentColor" stroke="none"></polygon>
@@ -191,7 +180,7 @@ const SITE_FOOTER_HTML = `    <footer class="footer-scoutear" aria-label="Inform
 
       <div class="footer-bottom">
         <span>© 2026 SCOUTEAR · Edición Noviembre 2026</span>
-        <span>Contacto editorial y comercial: [COMPLETAR]</span>
+        <span>Contacto editorial y comercial: <a href="mailto:revistascoutear@gmail.com">revistascoutear@gmail.com</a></span>
       </div>
     </footer>`;
 
@@ -217,13 +206,17 @@ function buildSectionPageHtml(options: {
   publications: SectionPublication[];
   prevLabel?: string;
   prevTodo?: string;
+  prevPageId?: string;
   nextLabel?: string;
   nextTodo?: string;
+  nextPageId?: string;
 }): string {
   const prevLabel = options.prevLabel || '&larr; Volver a Inicio';
   const prevTodo = options.prevTodo || '<!-- TODO: reemplazar por la URL de la página «Inicio» en Google Sites -->';
+  const prevPageId = options.prevPageId || 'inicio';
   const nextLabel = options.nextLabel || 'Ir a La edición &rarr;';
   const nextTodo = options.nextTodo || '<!-- TODO: reemplazar por la URL de la página «La edición» en Google Sites -->';
+  const nextPageId = options.nextPageId || 'la-edicion';
 
   const cardsMarkup = options.publications
     .map((pub) => {
@@ -840,6 +833,282 @@ ${pub.articleHtml}
       text-align: center;
     }
 
+    .autor-nota {
+      font-family: var(--fuente-titulo);
+      font-size: 0.9rem;
+      font-weight: 700;
+      font-style: italic;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--azul-medio);
+      margin-bottom: 18px;
+    }
+
+    .tabla-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 20px 0 22px;
+      border: 1px solid var(--borde-suave);
+      border-radius: 4px;
+    }
+
+    .tabla-datos {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      background-color: var(--blanco);
+    }
+
+    .tabla-datos th {
+      background-color: var(--azul-marino);
+      color: var(--blanco);
+      font-family: var(--fuente-titulo);
+      font-weight: 700;
+      font-style: italic;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      font-size: 0.8rem;
+      text-align: left;
+      padding: 10px 12px;
+      white-space: nowrap;
+    }
+
+    .tabla-datos td {
+      padding: 10px 12px;
+      border-top: 1px solid var(--borde-suave);
+      color: #212E3F;
+      vertical-align: top;
+    }
+
+    .tabla-datos tbody tr:nth-child(even) td {
+      background-color: #F7FAFD;
+    }
+
+    .tabla-datos tbody tr.fila-total td {
+      background-color: #EBF2FA;
+      font-weight: 700;
+      color: var(--azul-marino);
+    }
+
+    .tabla-datos th.num,
+    .tabla-datos td.num {
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .nota-relacionada {
+      display: flex;
+      align-items: stretch;
+      background-color: #F4F7FB;
+      border: 1px solid var(--borde-suave);
+      border-left: 4px solid var(--azul-medio);
+      border-radius: 4px;
+      overflow: hidden;
+      margin: 22px 0;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .nota-relacionada:hover {
+      border-color: var(--azul-medio);
+      border-left-color: var(--azul-marino);
+      background-color: #EDF3FA;
+      box-shadow: 0 4px 12px rgba(15, 45, 92, 0.08);
+    }
+
+    .nota-relacionada-media {
+      flex: 0 0 104px;
+      display: block;
+      overflow: hidden;
+      background-color: #D9E5F2;
+    }
+
+    .nota-relacionada-img {
+      width: 100%;
+      height: 100%;
+      min-height: 96px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .nota-relacionada-body {
+      flex: 1;
+      min-width: 0;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .nota-relacionada-kicker {
+      display: block;
+      font-family: var(--fuente-titulo);
+      font-size: 0.68rem;
+      font-weight: 700;
+      font-style: italic;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--azul-medio);
+      line-height: 1.15;
+    }
+
+    .nota-relacionada-titulo {
+      display: block;
+      font-family: var(--fuente-titulo);
+      font-size: 0.94rem;
+      font-weight: 700;
+      font-style: italic;
+      color: var(--azul-marino);
+      line-height: 1.18;
+    }
+
+    .nota-relacionada:hover .nota-relacionada-titulo {
+      color: var(--azul-medio);
+      text-decoration: underline;
+    }
+
+    .nota-relacionada-bajada {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      font-size: 0.82rem;
+      line-height: 1.35;
+      color: #4A5A70;
+      margin-top: 2px;
+    }
+
+    .balance-mercado {
+      background-color: #F8FAFD;
+      border: 1px solid var(--borde-suave);
+      border-radius: 4px;
+      padding: 18px 16px;
+      margin: 22px 0;
+    }
+
+    .balance-resumen {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .balance-kpi {
+      background-color: var(--blanco);
+      border: 1px solid var(--borde-suave);
+      border-radius: 3px;
+      padding: 10px 12px;
+    }
+
+    .balance-kpi.ventas {
+      border-left: 4px solid var(--azul-marino);
+    }
+
+    .balance-kpi.fichajes {
+      border-left: 4px solid var(--celeste);
+    }
+
+    .balance-kpi-label {
+      font-family: var(--fuente-titulo);
+      font-size: 0.78rem;
+      font-weight: 700;
+      font-style: italic;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--azul-medio);
+    }
+
+    .balance-kpi-val {
+      font-family: var(--fuente-titulo);
+      font-size: 1.32rem;
+      font-weight: 700;
+      font-style: italic;
+      color: var(--azul-marino);
+      line-height: 1.2;
+      margin-top: 2px;
+    }
+
+    .balance-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .balance-col-titulo {
+      font-family: var(--fuente-titulo);
+      font-size: 1.02rem;
+      font-weight: 700;
+      font-style: italic;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--azul-marino);
+      padding-bottom: 6px;
+      margin-top: 0 !important;
+      margin-bottom: 12px !important;
+      border-bottom: 2px solid var(--borde-suave);
+    }
+
+    .balance-lista {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .balance-fila {
+      font-size: 0.88rem;
+    }
+
+    .balance-fila-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 3px;
+    }
+
+    .balance-jugador {
+      font-weight: 700;
+      color: var(--texto-oscuro);
+    }
+
+    .balance-detalle {
+      font-weight: 400;
+      font-size: 0.8rem;
+      color: #53657B;
+    }
+
+    .balance-monto {
+      font-family: var(--fuente-titulo);
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--azul-marino);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .balance-track {
+      width: 100%;
+      height: 7px;
+      background-color: #E2ECF6;
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .balance-bar-ventas {
+      height: 100%;
+      background-color: var(--azul-marino);
+      border-radius: 2px;
+    }
+
+    .balance-bar-fichajes {
+      height: 100%;
+      background-color: var(--azul-medio);
+      border-radius: 2px;
+    }
+
     .nav-acciones {
       display: flex;
       flex-wrap: wrap;
@@ -894,6 +1163,33 @@ ${pub.articleHtml}
       .grafico-grid {
         grid-template-columns: repeat(3, 1fr);
       }
+      .balance-resumen {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .balance-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .nota-relacionada-media {
+        flex: 0 0 184px;
+      }
+      .nota-relacionada-img {
+        min-height: 118px;
+      }
+      .nota-relacionada-body {
+        padding: 12px 16px;
+        gap: 5px;
+      }
+      .nota-relacionada-kicker {
+        font-size: 0.72rem;
+      }
+      .nota-relacionada-titulo {
+        font-size: 1.08rem;
+      }
+      .nota-relacionada-bajada {
+        -webkit-line-clamp: 3;
+        font-size: 0.88rem;
+        line-height: 1.4;
+      }
     }
 
     @media (min-width: 900px) {
@@ -920,12 +1216,12 @@ ${articlesMarkup}
 
     <nav class="nav-acciones" aria-label="Navegación de página">
       ${prevTodo}
-      <a href="#" target="_top" class="btn-nav btn-nav-outline">
+      <a href="#" class="btn-nav btn-nav-outline" data-page="${prevPageId}">
         ${prevLabel}
       </a>
 
       ${nextTodo}
-      <a href="#" target="_top" class="btn-nav btn-nav-solid">
+      <a href="#" class="btn-nav btn-nav-solid" data-page="${nextPageId}">
         ${nextLabel}
       </a>
     </nav>
@@ -1047,10 +1343,10 @@ export const googleSitesPages: SitePage[] = [
     }
 
     .bajada-editorial {
-      font-size: 0.74rem;
+      font-size: clamp(0.68rem, 3.1vw, 0.74rem);
       font-weight: 400;
       line-height: 1.35;
-      letter-spacing: 0.15px;
+      letter-spacing: 0.1px;
       max-width: 640px;
       margin: 0 auto 16px;
       color: var(--blanco);
@@ -1564,8 +1860,7 @@ ${SITE_FOOTER_CSS}
       </p>
 
       <div class="cta-group">
-        <!-- TODO: reemplazar por la URL de descarga del PDF de la revista (por ej. Google Drive) -->
-        <a href="#" target="_top" class="btn-descarga">
+        <a href="/assets/aistudio/BOCCHICCHIO_-_REVISTA_20261105_084940_0000_eee5918c.pdf" download="SCOUTEAR-Edicion-Noviembre-2026.pdf" target="_blank" rel="noopener" class="btn-descarga">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
             <path d="M12 3v12"></path>
             <path d="M7 11l5 5 5-5"></path>
@@ -1583,17 +1878,16 @@ ${SITE_FOOTER_CSS}
         <div class="page-kicker">
           <span class="section-kicker">MERCADO DE PASES</span>
         </div>
-        <h2>Matías Sarué sería el reemplazo de Javier Wainer como Secretario Técnico de&nbsp;Racing</h2>
+        <h2>Matías Sarue sería el reemplazo de Javier Wainer como Secretario Técnico de&nbsp;Racing</h2>
         <p class="nota-reciente-bajada">
           Tras un 2026 marcado por la crisis deportiva, la dirigencia de Diego Milito busca acompañar la llegada de Guillermo Barros Schelotto con más cambios en el área de&nbsp;fútbol.
         </p>
         <div class="nota-reciente-media">
           <!-- TODO: al pegar en Google Sites, si la foto no carga con ruta relativa, reemplazá src por la URL pública de la imagen -->
-          <img src="/assets/aistudio/2HZD3PUMXMAAg3ZV_60e499a7.jpeg" alt="Matías Sarué con la Copa Sudamericana y la Recopa Sudamericana en el estadio de Lanús" class="nota-reciente-img">
+          <img src="/assets/aistudio/2HZD3PUMXMAAg3ZV_60e499a7.jpeg" alt="Matías Sarue con la Copa Sudamericana y la Recopa Sudamericana en el estadio de Lanús" class="nota-reciente-img">
         </div>
         <div>
-          <!-- TODO: reemplazar por la URL de la página «Mercado de pases» en Google Sites -->
-          <a href="#" target="_top" class="btn-leer-nota">
+          <a href="#" class="btn-leer-nota" data-page="mercado-de-pases" data-nota="nota-1">
             Leer nota completa &rarr;
           </a>
         </div>
@@ -1614,8 +1908,7 @@ ${SITE_FOOTER_CSS}
               </p>
             </div>
             <div>
-              <!-- TODO: reemplazar por la URL de la página «Notas de tapa» en Google Sites -->
-              <a href="#" target="_top" class="btn-leer-nota">
+              <a href="#" class="btn-leer-nota" data-page="notas-de-tapa" data-nota="nota-1">
                 Leer nota completa &rarr;
               </a>
             </div>
@@ -1673,8 +1966,7 @@ ${SITE_FOOTER_CSS}
               </p>
             </div>
             <div class="card-footer">
-              <!-- TODO: reemplazar por la URL de la página «Entrevistas» en Google Sites -->
-              <a href="#" target="_top" class="btn-leer-nota">Leer entrevista &rarr;</a>
+              <a href="#" class="btn-leer-nota" data-page="entrevistas" data-nota="nota-1">Leer entrevista &rarr;</a>
             </div>
           </article>
 
@@ -1694,8 +1986,7 @@ ${SITE_FOOTER_CSS}
               </p>
             </div>
             <div class="card-footer">
-              <!-- TODO: reemplazar por la URL de la página «Crónicas» en Google Sites -->
-              <a href="#" target="_top" class="btn-leer-nota">Leer crónica &rarr;</a>
+              <a href="#" class="btn-leer-nota" data-page="cronicas" data-nota="nota-1">Leer crónica &rarr;</a>
             </div>
           </article>
 
@@ -1715,8 +2006,7 @@ ${SITE_FOOTER_CSS}
               </div>
             </div>
             <div class="card-footer">
-              <!-- TODO: reemplazar por la URL de la página «Columnas de opinión» en Google Sites -->
-              <a href="#" target="_top" class="btn-leer-nota">Leer columna de opinión &rarr;</a>
+              <a href="#" class="btn-leer-nota" data-page="columnas-de-opinion" data-nota="nota-1">Leer columna de opinión &rarr;</a>
             </div>
           </article>
 
@@ -1743,29 +2033,27 @@ ${SITE_FOOTER_CSS}
               </p>
             </div>
             <div class="card-footer">
-              <!-- TODO: reemplazar por la URL de la página «La historia detrás de» en Google Sites -->
-              <a href="#" target="_top" class="btn-leer-nota">Leer nota completa &rarr;</a>
+              <a href="#" class="btn-leer-nota" data-page="la-historia-detras-de" data-nota="nota-1">Leer nota completa &rarr;</a>
             </div>
           </article>
 
-          <!-- Tarjeta 5: Mercado de pases (Matías Sarué / Racing) -->
+          <!-- Tarjeta 5: Mercado de pases (Matías Sarue / Racing) -->
           <article class="card-nota">
             <div>
               <div class="page-kicker">
                 <span class="section-kicker">MERCADO DE PASES</span>
               </div>
-              <h3>Matías Sarué sería el reemplazo de Javier Wainer como Secretario Técnico de&nbsp;Racing</h3>
+              <h3>Matías Sarue sería el reemplazo de Javier Wainer como Secretario Técnico de&nbsp;Racing</h3>
               <div class="card-nota-media card-nota-media-plain">
                 <!-- TODO: al pegar en Google Sites, si la foto no carga con ruta relativa, reemplazá src por la URL pública de la imagen -->
-                <img src="/assets/aistudio/2HZD3PUMXMAAg3ZV_60e499a7.jpeg" alt="Matías Sarué con la Copa Sudamericana y la Recopa Sudamericana en el estadio de Lanús" class="card-nota-img" style="object-position: center 22%;">
+                <img src="/assets/aistudio/2HZD3PUMXMAAg3ZV_60e499a7.jpeg" alt="Matías Sarue con la Copa Sudamericana y la Recopa Sudamericana en el estadio de Lanús" class="card-nota-img" style="object-position: center 22%;">
               </div>
               <p>
                 Tras un 2026 marcado por la crisis deportiva, la dirigencia de Diego Milito busca acompañar la llegada de Guillermo Barros Schelotto con más cambios en el área de&nbsp;fútbol.
               </p>
             </div>
             <div class="card-footer">
-              <!-- TODO: reemplazar por la URL de la página «Mercado de pases» en Google Sites -->
-              <a href="#" target="_top" class="btn-leer-nota">Leer nota completa &rarr;</a>
+              <a href="#" class="btn-leer-nota" data-page="mercado-de-pases" data-nota="nota-1">Leer nota completa &rarr;</a>
             </div>
           </article>
 
@@ -1785,8 +2073,7 @@ ${SITE_FOOTER_CSS}
               </p>
             </div>
             <div class="card-footer">
-              <!-- TODO: reemplazar por la URL de la página «Cómo scoutea» en Google Sites -->
-              <a href="#" target="_top" class="btn-leer-nota">Leer nota completa &rarr;</a>
+              <a href="#" class="btn-leer-nota" data-page="como-scoutea" data-nota="nota-1">Leer nota completa &rarr;</a>
             </div>
           </article>
 
@@ -2241,8 +2528,7 @@ ${SITE_FOOTER_CSS}
                 <span class="section-kicker">NOTA DE TAPA</span>
               </div>
               <h2 class="item-titulo">Cómo trabaja un scout argentino en Malmö</h2>
-              <!-- TODO: reemplazar por la URL de la página en Google Sites (pestaña Nota de Tapa en «Notas») -->
-              <a href="#" target="_top" class="btn-ver-nota">Leer nota en la web &rarr;</a>
+              <a href="#" class="btn-ver-nota" data-page="notas-de-tapa" data-nota="nota-1">Leer nota en la web &rarr;</a>
             </article>
 
             <!-- 2. ENTREVISTA -->
@@ -2253,8 +2539,7 @@ ${SITE_FOOTER_CSS}
               <h2 class="item-titulo">
                 De Montevideo a Bournemouth: el camino de Francisco Lorenzo para ser scout en la Premier League
               </h2>
-              <!-- TODO: reemplazar por la URL de la página en Google Sites (pestaña Entrevista en «Notas») -->
-              <a href="#" target="_top" class="btn-ver-nota">Leer entrevista en la web &rarr;</a>
+              <a href="#" class="btn-ver-nota" data-page="entrevistas" data-nota="nota-1">Leer entrevista en la web &rarr;</a>
             </article>
 
             <!-- 3. CRÓNICA -->
@@ -2265,8 +2550,7 @@ ${SITE_FOOTER_CSS}
               <h2 class="item-titulo">
                 La fábrica de futbolistas de Vélez compensa con sus ventas el déficit operativo del club
               </h2>
-              <!-- TODO: reemplazar por la URL de la página en Google Sites (pestaña Crónica en «Notas») -->
-              <a href="#" target="_top" class="btn-ver-nota">Leer crónica en la web &rarr;</a>
+              <a href="#" class="btn-ver-nota" data-page="cronicas" data-nota="nota-1">Leer crónica en la web &rarr;</a>
             </article>
 
             <!-- 4. COLUMNA DE OPINIÓN -->
@@ -2277,8 +2561,7 @@ ${SITE_FOOTER_CSS}
               <h2 class="item-titulo">
                 Los clubes argentinos deberían invertir en scouting para tener éxito en los mercados de pases
               </h2>
-              <!-- TODO: reemplazar por la URL de la página en Google Sites (pestaña Columna en «Notas») -->
-              <a href="#" target="_top" class="btn-ver-nota">Leer columna en la web &rarr;</a>
+              <a href="#" class="btn-ver-nota" data-page="columnas-de-opinion" data-nota="nota-1">Leer columna en la web &rarr;</a>
             </article>
 
           </div>
@@ -2337,13 +2620,11 @@ ${SITE_FOOTER_CSS}
       </section>
 
       <nav class="nav-acciones" aria-label="Navegación de página">
-        <!-- TODO: reemplazar por la URL de la página «Inicio» en Google Sites -->
-        <a href="#" target="_top" class="btn-nav btn-nav-outline">
+        <a href="#" class="btn-nav btn-nav-outline" data-page="inicio">
           &larr; Volver a Inicio
         </a>
 
-        <!-- TODO: reemplazar por la URL de la página «Notas» en Google Sites -->
-        <a href="#" target="_top" class="btn-nav btn-nav-solid">
+        <a href="#" class="btn-nav btn-nav-solid" data-page="notas-de-tapa">
           Ir a las Notas Completas &rarr;
         </a>
       </nav>
@@ -2364,8 +2645,9 @@ ${SITE_FOOTER_HTML}
     html: buildSectionPageHtml({
       pageTitle: 'SCOUTEAR - Notas de tapa',
       sectionName: 'Notas de tapa',
+      prevPageId: 'inicio',
       nextLabel: 'Ir a Entrevistas &rarr;',
-      nextTodo: '<!-- TODO: reemplazar por la URL de la página «Entrevistas» en Google Sites -->',
+      nextPageId: 'entrevistas',
       publications: [
         {
           id: 'nota-1',
@@ -2415,18 +2697,16 @@ ${SITE_FOOTER_HTML}
             Ese gesto desinteresado dio inicio a la cadena que terminó con Chaves como scout del Malmö. El primer paso fue ese contacto con el integrante del cuerpo técnico del equipo del interior de la Provincia de Buenos Aires. Al haber coincidido en distintos cursos previamente, ya se conocían. Además, Gabriel había trabajado en Copenhague con su tío, en un hotel. Conforme con el resultado, ese contacto le propuso devolverle el favor al ayudarlo a pactar una reunión con Jaime Segura, un nombre al que Gabriel había intentado contactar, sin éxito, mediante LinkedIn.
           </p>
 
+          <figure class="photo-figure-plain">
+            <img src="/assets/aistudio/BB240206MA158_531be213.jpg" alt="Jaime Segura, ex-coordinador de scouting y director deportivo de Malmö FF" class="photo-img">
+            <figcaption class="epigrafe">
+              Jaime Segura fue coordinador de scouting y director deportivo en el club sueco.
+            </figcaption>
+          </figure>
+
           <p>
             La reunión duró media hora. Segura, Technical Director de Malmö en aquel momento, le preguntó por qué vivía en Dinamarca y qué estaba haciendo. Lamentablemente, le informó que no tenía nada para ofrecerle, pero que estaba bueno saber de él. Le dijo que le escribiera en caso de necesitarlo, incluso para ir a un partido, y que le avisaría cuando se abriera un puesto en el club. Más de un año después, un correo de Jeffrey Aubynn, quien es hoy su jefe, lo invitaba a aplicar.
           </p>
-
-          <figure class="photo-figure">
-            <!-- TODO: al pegar en Google Sites, si la foto no carga con ruta relativa, reemplazá src por la URL pública de la imagen -->
-            <img src="/assets/aistudio/Jaime-Segura_78ea35a8.webp" alt="Jaime Segura, ex-Technical Director y ex-Coordinador de Scouting de Malmö FF" class="photo-img photo-img-portrait">
-            <figcaption class="epigrafe">
-              Jaime Segura fue coordinador de scouting y director deportivo en el club sueco.<br>
-              <strong>MALMÖ FF</strong>
-            </figcaption>
-          </figure>
 
           <!-- RECUADRO AZUL MARINO: Los cuatro meses de pruebas -->
           <div class="recuadro-azul">
@@ -2463,14 +2743,12 @@ ${SITE_FOOTER_HTML}
             No tiene acceso a Wyscout, por lo que usa FotMob para analizar resultados o estadísticas y Transfermarkt para consultar edad, trayectoria y datos generales. En resumen, describe a su trabajo como una tarea donde el análisis es subjetivo y cree que lo que el club espera de su rol no son métodos complejos ni conclusiones grandilocuentes.
           </p>
 
-          <!-- TODO: reemplazar por foto de Jeffrey Aubynn -->
-          <div class="photo-box" role="img" aria-label="Foto de Jeffrey Aubynn">
-            <span class="photo-tag">[ FOTO ]</span>
-            <p class="epigrafe">
-              El actual jefe de scouting del club es el exfutbolista sueco Jeffrey Aubynn.<br>
-              <strong>MALMÖ FF</strong>
-            </p>
-          </div>
+          <figure class="photo-figure-plain">
+            <img src="/assets/aistudio/1392_90_de05decb.webp" alt="Jeffrey Aubynn, jefe de scouting de Malmö FF" class="photo-img">
+            <figcaption class="epigrafe">
+              El actual jefe de scouting del club es el exfutbolista sueco Jeffrey Aubynn.
+            </figcaption>
+          </figure>
 
           <p>
             La guía con la que trabajan es un PDF que indica el perfil que el Malmö busca por cada posición. Esto contempla tanto las condiciones indispensables como los valores agregados. En su primera semana, Chaves presentó un informe de jugadores del Midtjylland y, luego de 20 minutos de exposición, su jefe lo frenó, para explicarle que el club nunca podría fichar a esos futbolistas. Entonces entendió que hay que cruzar el perfil con edad, contrato y precio, ya que Malmö apunta a jugadores de equipos medianos o chicos de las primeras divisiones del fútbol nórdico.
@@ -2487,15 +2765,6 @@ ${SITE_FOOTER_HTML}
           <p>
             Un caso concreto de la producción de Chaves en el club sueco surgió cuando estaba mirando un partido del Brøndby e identificó a un extremo del Silkeborg que llamó su atención. Tras elevar el reporte inicial, su jefe le asignó la revisión a su compañero con mayor antigüedad para obtener un segundo filtro. Luego de validar el perfil, el responsable de scouting decidió avanzar con el seguimiento presencial y viajó hasta la ciudad de Aarhus para observar al futbolista, que ese día marcó un gol.
           </p>
-
-          <!-- TODO: reemplazar por foto de Eleda Stadion -->
-          <div class="photo-box" role="img" aria-label="Foto de Eleda Stadion">
-            <span class="photo-tag">[ FOTO ]</span>
-            <p class="epigrafe">
-              El scout cordobés visitó el Eleda Stadion en la derrota por 2-1 ante Elfsborg.<br>
-              <strong>GABRIEL CHAVES</strong>
-            </p>
-          </div>
 
           <p>
             En cuanto a los efectos de las múltiples diferencias culturales que trabajar para un club escandinavo, Chaves admitió que habla poco con su jefe, a quien imagina saturado por la cantidad de ligas a cargo. A diferencia de otros países, en Suecia no responden inmediatamente por WhatsApp ya que ese lugar lo ocupan los mensajes de texto y las llamadas. Con su compañero chileno la relación es más cercana y comparten partidos de Copa Libertadores y Sudamericana. En caso de tener una duda, primero consulta con él por la comodidad de hablar el mismo idioma y la interacción sin demoras.
@@ -2529,15 +2798,6 @@ ${SITE_FOOTER_HTML}
             Según Segura, ese nivel no pasa inadvertido. Comentó que cuando trabajaba en Malmö, recibían a muchos scouts ya que los clubes de las grandes ligas europeas ponen cada vez más atención en sus jugadores. La razón es que el futbolista de la región suele tener una mentalidad apta para el alto rendimiento y capacidad para adaptarse a contextos muy diversos.
           </p>
 
-          <!-- TODO: reemplazar por foto de Trofeo Malmö FF -->
-          <div class="photo-box" role="img" aria-label="Foto de trofeos de Malmö FF">
-            <span class="photo-tag">[ FOTO ]</span>
-            <p class="epigrafe">
-              Malmö obtuvo el doblete en 2024, al consagrarse campeón de la copa (Svenska Cupen) y la liga (Allsvenskan).<br>
-              <strong>JAIME SEGURA</strong>
-            </p>
-          </div>
-
           <p>
             En definitiva, el fútbol sueco exige a los scouts, al igual que a los jugadores, un nivel acorde al de la 19ª mejor liga de Europa según la UEFA y una familiarización con la cultura del país. Para aquel que pueda habituarse a se formas y costumbres, Suecia es una gran oportunidad para trabajar en instituciones con muchas áreas profesionales y espacios para que los extranjeros aporten su conocimiento y pasión por el fútbol.
           </p>
@@ -2555,8 +2815,9 @@ ${SITE_FOOTER_HTML}
     html: buildSectionPageHtml({
       pageTitle: 'SCOUTEAR - Entrevistas',
       sectionName: 'Entrevistas',
+      prevPageId: 'inicio',
       nextLabel: 'Ir a Crónicas &rarr;',
-      nextTodo: '<!-- TODO: reemplazar por la URL de la página «Crónicas» en Google Sites -->',
+      nextPageId: 'cronicas',
       publications: [
         {
           id: 'nota-1',
@@ -2612,15 +2873,6 @@ ${SITE_FOOTER_HTML}
             La estructura, sin dudas. Cuando entramos en Peñarol en 2021, había un director deportivo, un secretario técnico y un videoanalista que estaba más vinculado al cuerpo técnico que al club. Nosotros ofrecimos un servicio, hicimos una presentación y después tuvimos que encontrar dónde éramos útiles, con informes previos y posteriores a los partidos para el entrenador. Además, se siente la presión. No es solo Sudamérica contra Europa, sino un club enorme contra otro de otra dimensión. Peñarol tiene una repercusión gigante y si pierde cinco partidos seguidos es un caos. Son dos extremos opuestos. En Bournemouth, trabajaba con la tranquilidad de una estructura ya armada, con tres coordinadores de scouting y scouts por regiones. En Peñarol disfrutaba del cara a cara diario con jugadores y staff, y en Bournemouth iba solo dos veces al año y después el contacto era poco. Es algo muy prolijo y profesional, frente a algo más casero, pero también más cercano.
           </div>
 
-          <!-- TODO: reemplazar por foto de Peñarol Campeón -->
-          <div class="photo-box" role="img" aria-label="Foto de Peñarol Campeón">
-            <span class="photo-tag">[ FOTO ]</span>
-            <p class="epigrafe">
-              En 2021, Peñarol se consagró campeón del Torneo Clausura y del Campeonato Uruguayo.<br>
-              <strong>FRANCISCO LORENZO</strong>
-            </p>
-          </div>
-
           <div class="qa-pregunta">¿Cómo cambia el uso de los datos y el presupuesto en scouting entre un contexto y otro?</div>
           <div class="qa-respuesta">
             En Bournemouth los datos ya estaban integrados y mi rol era exclusivamente de scouting. En Peñarol sí los usábamos, pero como un complemento, algo que va de la mano y suma una opinión más. El presupuesto es muy distinto y el objetivo también. En Inglaterra buscás a largo plazo y en general hay dinero para comprar. En Peñarol el plazo era más corto y en ese momento no había dinero, así que había que buscar jugadores libres o a préstamo. En un lugar tenés que encontrar oportunidades de negocio y en el otro valor a futuro. Aprendí mucho de los dos.
@@ -2640,15 +2892,6 @@ ${SITE_FOOTER_HTML}
             </p>
           </div>
 
-          <!-- TODO: reemplazar por foto de Julio Soler -->
-          <div class="photo-box" role="img" aria-label="Foto de Julio Soler en Bournemouth">
-            <span class="photo-tag">[ FOTO ]</span>
-            <p class="epigrafe">
-              Soler firmó su contrato con Bournemouth en enero de 2025.<br>
-              <strong>AFC BOURNEMOUTH</strong>
-            </p>
-          </div>
-
           <div class="qa-pregunta">¿Es mejor el scouting regional o por posición?</div>
           <div class="qa-respuesta">
             En Bournemouth la división era por regiones. Yo tenía Sudamérica y trabajaba desde acá, viajando y cubriendo lo que podía porque el continente es muy grande. Para los clubes con estructuras enormes, como los Top 6, lo ideal sería tener las dos cosas y cruzar referencias. Quien es experto en una posición la conoce muy bien, pero no necesariamente el contexto de cada liga. Si me mandan a ver un jugador de Polonia lo voy a entender, pero no conozco su cultura, el nivel de la liga o la presión de ese club. Por eso lo mejor es complementar un método de scouting con el otro.
@@ -2657,15 +2900,6 @@ ${SITE_FOOTER_HTML}
           <div class="qa-pregunta">¿Puede el trabajo del scouting cambiar la realidad de los clubes o de los futbolistas?</div>
           <div class="qa-respuesta">
             Sí, sin duda, y Rayan es un caso clarísimo. Era imposible que un entrenador lo siguiera de la manera más tradicional. En cambio hay gente que está todo el día monitoreando una liga, yendo a ver al jugador en vivo, averiguando referencias e investigándolo personalmente. Algo similar ocurre hoy en Peñarol con Cristian Jaime, a quien entiendo que el club le hizo un seguimiento antes de ir por él, y el impacto fue casi inmediato. Dicho esto, los que están en la cancha son los jugadores. Son once los que juegan y tienen que improvisar muchísimo, así que la incidencia de las individualidades es altísima. La táctica es muy importante, pero en mi opinión la jerarquía individual va por encima.
-          </div>
-
-          <!-- TODO: reemplazar por foto de Rayan -->
-          <div class="photo-box" role="img" aria-label="Foto de Rayan festejando gol">
-            <span class="photo-tag">[ FOTO ]</span>
-            <p class="epigrafe">
-              En sus primeros cuatro meses en el fútbol inglés, Rayan marcó cinco goles.<br>
-              <strong>PREMIER LEAGUE</strong>
-            </p>
           </div>
 
           <div class="qa-pregunta">¿Alguna vez sentiste que una recomendación tuya no fue escuchada?</div>
@@ -2694,8 +2928,9 @@ ${SITE_FOOTER_HTML}
     html: buildSectionPageHtml({
       pageTitle: 'SCOUTEAR - Crónicas',
       sectionName: 'Crónicas',
+      prevPageId: 'inicio',
       nextLabel: 'Ir a Columnas de opinión &rarr;',
-      nextTodo: '<!-- TODO: reemplazar por la URL de la página «Columnas de opinión» en Google Sites -->',
+      nextPageId: 'columnas-de-opinion',
       publications: [
         {
           id: 'nota-1',
@@ -2737,15 +2972,6 @@ ${SITE_FOOTER_HTML}
             En ese pasillo, se combinan dos elementos que componen la cultura del club. En este espacio no solo se encuentran las típicas estatuas de sus ídolos, exposición de títulos y piezas de museo que ponen en valor el éxito deportivo, sino que también se observa en una de sus paredes la frase de José Amalfitani, que presidió la institución durante más de 30 años y resumió en pocas palabras los valores de&nbsp;Vélez.
           </p>
 
-          <!-- TODO: reemplazar por foto de estatua de Don Pepe Amalfitani -->
-          <div class="photo-box" role="img" aria-label="Foto de estatua de Don Pepe Amalfitani">
-            <span class="photo-tag">[ FOTO ]</span>
-            <p class="epigrafe">
-              'Don Pepe' Amalfitani fue Presidente por primera vez con 27 años.<br>
-              <strong>MATÍAS BOCCHICCHIO</strong>
-            </p>
-          </div>
-
           <p>
             Ya ubicados en nuestros asientos, como periodistas en la conferencia de prensa del entrenador, recibimos a los responsables de distintas áreas del club que explicaron el andamiaje administrativo que sostiene al deporte profesional.
           </p>
@@ -2766,15 +2992,6 @@ ${SITE_FOOTER_HTML}
             Esa formación de jóvenes talentos construyó un sello con reconocimiento internacional, que el club busca ubicar junto a escuelas como Ajax o Barcelona. Asimismo, la exitosa producción de "La Fábrica", como Vélez hace conocer a sus inferiores, tiene como amenaza la fuga prematura de jugadores que los scouts europeos detectan antes de la firma de su primer contrato profesional.
           </p>
 
-          <!-- TODO: reemplazar por foto de Ricky Álvarez -->
-          <div class="photo-box" role="img" aria-label="Foto de Ricky Álvarez">
-            <span class="photo-tag">[ FOTO ]</span>
-            <p class="epigrafe">
-              Álvarez se incorporó al Fortín en 2023.<br>
-              <strong>VÉLEZ SARSFIELD</strong>
-            </p>
-          </div>
-
           <p>
             Pait y Álvarez explicaron la rigurosa metodología bajo la que se rige la captación de chicos de entre 12 y 15 años. Se evalúan tres dimensiones: una es la técnico-táctica, otra es el perfil biológico-médico, y la tercera es la personalidad, es decir, cómo maneja cada uno la frustración y el estrés en los momentos decisivos.
           </p>
@@ -2782,15 +2999,6 @@ ${SITE_FOOTER_HTML}
           <p>
             El modelo evita descartar talentos por cuestiones puramente físicas y respeta los procesos de maduración tardía. A eso se suma una contención social y educativa, ya que hay 31 chicos que viven en la pensión y asisten obligatoriamente al Instituto Vélez Sarsfield. Álvarez sostuvo que uno de los objetivos fundamentales de su trabajo es formar personas con herramientas para desenvolverse en la sociedad, incluso si el fútbol no termina siendo su&nbsp;carrera.
           </p>
-
-          <!-- TODO: reemplazar por foto de Sebastián Pait -->
-          <div class="photo-box" role="img" aria-label="Foto de Sebastián Pait">
-            <span class="photo-tag">[ FOTO ]</span>
-            <p class="epigrafe">
-              Pait comenzó a trabajar en el club de Liniers como director de scouting en enero de 2005.<br>
-              <strong>VÉLEZ SARSFIELD</strong>
-            </p>
-          </div>
 
           <p>
             Al proyectar la promoción a primera, Pait evalúa las líneas de sucesión en cada puesto del plantel. Por otra parte, cuando un jugador necesita rodaje, se gestionan préstamos estratégicos en otros clubes. En estas resoluciones, la dirección deportiva no tiene garantías, ya que aun el juvenil más destacado puede necesitar un extenso proceso antes de ganarse un&nbsp;lugar.
@@ -2821,15 +3029,6 @@ ${SITE_FOOTER_HTML}
             </p>
           </div>
 
-          <!-- TODO: reemplazar por foto del recorrido por el vestuario y campo -->
-          <div class="photo-box" role="img" aria-label="Foto de la recorrida guiada por el estadio">
-            <span class="photo-tag">[ FOTO ]</span>
-            <p class="epigrafe">
-              La recorrida duró 20 minutos.<br>
-              <strong>VÉLEZ SARSFIELD</strong>
-            </p>
-          </div>
-
           <p>
             Al salir del Fortín, la mañana todavía tenía una escena para mostrar. Los chicos de las categorías juveniles de Vélez esperaban para subir a los micros que, seguramente, los llevarían a jugar su partido de ese fin de semana. Estaban con ellos sus padres, sus profesores y se sacaban fotos grupales antes de&nbsp;salir.
           </p>
@@ -2841,15 +3040,6 @@ ${SITE_FOOTER_HTML}
           <p>
             Podrían ser los que van todos los días al instituto del club y también los que serán evaluados por su técnica, su físico y su carácter. Ninguno tiene el camino garantizado, porque los propios dirigentes admitieron que ni el juvenil más destacado tiene garantizado un camino sencillo hacia el fútbol profesional.
           </p>
-
-          <!-- TODO: reemplazar por foto de categoría 2016 -->
-          <div class="photo-box" role="img" aria-label="Foto de la categoría 2016 preparándose">
-            <span class="photo-tag">[ FOTO ]</span>
-            <p class="epigrafe">
-              La categoría 2016 se prepara para su partido del fin de semana.<br>
-              <strong>MATÍAS BOCCHICCHIO</strong>
-            </p>
-          </div>
 
           <p>
             Los millones de dólares que el club necesita ingresar por año, las líneas de sucesión y el sello de "La fábrica" tenían ahí su versión más concreta. En definitiva, no había manera más gráfica de demostrar la cultura del Club Atlético Vélez Sarsfield que en esos chicos esperando el micro para ir a jugar su&nbsp;partido.
@@ -2868,8 +3058,9 @@ ${SITE_FOOTER_HTML}
     html: buildSectionPageHtml({
       pageTitle: 'SCOUTEAR - Columnas de opinión',
       sectionName: 'Columnas de opinión',
+      prevPageId: 'inicio',
       nextLabel: 'Ir a La historia detrás de &rarr;',
-      nextTodo: '<!-- TODO: reemplazar por la URL de la página «La historia detrás de» en Google Sites -->',
+      nextPageId: 'la-historia-detras-de',
       publications: [
         {
           id: 'nota-1',
@@ -2908,77 +3099,9 @@ ${SITE_FOOTER_HTML}
             A su vez, el scouting también trata de saber ver lo que otros no ven. En su paso por Gimnasia y Esgrima La Plata, el delantero Rodrigo Castillo no tuvo una producción goleadora deslumbrante. Pero el Granate fue más allá del dato y detectó que sus apoyos de espalda, sus diagonales y su velocidad eran grandes atributos que iba a poder explotar en un mejor contexto, tal como sucedió cuando se convirtió en una pieza fundamental del equipo campeón de la Copa Sudamericana&nbsp;2025.
           </p>
 
-          <!-- GRÁFICO EN CSS: Rodrigo Castillo (Corregido 'Transfermarkt') -->
-          <div class="grafico-castillo">
-            <h3 class="grafico-titulo">Cómo un año en Lanús le transformó la carrera a Rodrigo Castillo</h3>
-
-            <div class="grafico-grid">
-
-              <!-- Gimnasia LP -->
-              <div class="club-col">
-                <div class="club-stats-head">
-                  <strong>Gimnasia LP</strong>
-                  67 partidos jugados<br>
-                  12 goles · 5 asistencias
-                </div>
-                <div class="bars-container">
-                  <div class="bar-item">
-                    <span class="bar-value">0,22</span>
-                    <div class="bar-fill bar-goles" style="height: 39%;"></div>
-                    <span class="bar-label">Goles c/ 90m</span>
-                  </div>
-                  <div class="bar-item">
-                    <span class="bar-value">€2 mill.</span>
-                    <div class="bar-fill bar-valor" style="height: 33%;"></div>
-                    <span class="bar-label">Valor Transfermarkt</span>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Lanús -->
-              <div class="club-col">
-                <div class="club-stats-head">
-                  <strong>Lanús</strong>
-                  33 partidos jugados<br>
-                  14 goles · 4 asistencias
-                </div>
-                <div class="bars-container">
-                  <div class="bar-item">
-                    <span class="bar-value">0,56</span>
-                    <div class="bar-fill bar-goles" style="height: 100%;"></div>
-                    <span class="bar-label">Goles c/ 90m</span>
-                  </div>
-                  <div class="bar-item">
-                    <span class="bar-value">€4 mill.</span>
-                    <div class="bar-fill bar-valor" style="height: 66%;"></div>
-                    <span class="bar-label">Valor Transfermarkt</span>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Actual / Mamelodi -->
-              <div class="club-col">
-                <div class="club-stats-head">
-                  <strong>Actual</strong>
-                  30 partidos jugados<br>
-                  5 goles · 1 asistencia
-                </div>
-                <div class="bars-container">
-                  <div class="bar-item">
-                    <span class="bar-value">0,36</span>
-                    <div class="bar-fill bar-goles" style="height: 64%;"></div>
-                    <span class="bar-label">Goles c/ 90m</span>
-                  </div>
-                  <div class="bar-item">
-                    <span class="bar-value">€6 mill.</span>
-                    <div class="bar-fill bar-valor" style="height: 100%;"></div>
-                    <span class="bar-label">Valor Transfermarkt</span>
-                  </div>
-                </div>
-              </div>
-
-            </div>
-          </div>
+          <figure class="photo-figure-plain">
+            <img src="/assets/aistudio/infografia_COLUMNA_DE_OPINI_N_53e6bf0f.jpg" alt="Infografía: Cómo un año en Lanús le transformó la carrera a Rodrigo Castillo" class="photo-img">
+          </figure>
 
           <p>
             Una secretaría técnica también debe anticiparse para reducir los daños de perder futbolistas. En invierno de 2024, Vélez sabía que uno de sus mejores defensores, Valentín Gómez, podía irse y no tenía un reemplazante zurdo en las inferiores. Por lo tanto, el Fortín contrató a Aaron Quirós antes de vender a Gómez y evitó la compra desesperada de último momento.
@@ -3013,8 +3136,9 @@ ${SITE_FOOTER_HTML}
     html: buildSectionPageHtml({
       pageTitle: 'SCOUTEAR - La historia detrás de',
       sectionName: 'La historia detrás de',
+      prevPageId: 'inicio',
       nextLabel: 'Ir a Mercado de pases &rarr;',
-      nextTodo: '<!-- TODO: reemplazar por la URL de la página «Mercado de pases» en Google Sites -->',
+      nextPageId: 'mercado-de-pases',
       publications: [
         {
           id: 'nota-1',
@@ -3038,6 +3162,8 @@ ${SITE_FOOTER_HTML}
           Un seguimiento iniciado en el Sudamericano Sub-17 de 2023, el trabajo coordinado de dos scouts regionales y una propuesta deportiva a seis meses del Mundial convirtieron a la joya de Vasco da Gama en figura inmediata del fútbol&nbsp;inglés.
         </div>
 
+        <p class="autor-nota">Por Matías Bocchicchio</p>
+
         <div class="cuerpo-texto">
           <figure class="photo-figure-plain">
             <!-- TODO: al pegar en Google Sites, si la foto no carga con ruta relativa, reemplazá src por la URL pública de la imagen -->
@@ -3047,48 +3173,131 @@ ${SITE_FOOTER_HTML}
             </figcaption>
           </figure>
           <p>
-            Cuando en enero Rayan irrumpió en los 'Cherries' y marcó cinco goles en sus primeros cuatro meses en Inglaterra, el impacto pareció instantáneo. Sin embargo, detrás de esa adaptación relámpago hubo casi tres años de observación silenciosa, informes de video, análisis de contexto y una lectura estratégica de mercado. Para Francisco Lorenzo, ex-scout del club inglés en Sudamérica, se trata de un caso clarísimo de cómo el trabajo de detección puede cambiar la realidad tanto de una institución como de un futbolista, ya que resultaba imposible que un entrenador lo detectara o le hiciera un seguimiento de la manera&nbsp;tradicional.
+            Cinco goles y dos asistencias en sus primeros 13 partidos de Premier League. Rayan llegó al Bournemouth en enero y su impacto fue inmediato, pero detrás de esa adaptación sin escalas hubo casi tres años de seguimiento, informes de video y una lectura precisa del mercado. Para Francisco Lorenzo, ex scout del club inglés en Sudamérica, es un caso que muestra cómo el trabajo de detección puede cambiarle la historia a una institución y a un jugador. Un entrenador, asegura, jamás lo habría descubierto con los métodos&nbsp;tradicionales.
           </p>
 
-          <h3>El primer filtro y el trabajo en equipo</h3>
+          <h3>Un primer vistazo por televisión</h3>
 
           <p>
-            La historia comenzó frente a una pantalla. Lorenzo vio a Rayan por primera vez por televisión desde su casa durante el Sudamericano Sub-17 de 2023, certamen en el que Brasil se consagró campeón y el atacante convirtió cinco goles. Como la estructura de scouting del Bournemouth se organizaba por regiones, Lorenzo tenía a su cargo la cobertura de las otras nueve ligas sudamericanas, mientras que Brasil correspondía a otro scout de nacionalidad&nbsp;portuguesa.
-          </p>
-
-          <p>
-            Aun así, Lorenzo seguía siempre a la selección brasileña en los torneos continentales, los cuales funcionan como un primer filtrado gigantesco para los clubes de la Premier League. En el Sudamericano Sub-20 de 2025 volvió a verlo en vivo: el jugador gustó, quedó marcado y pasó a recibir un monitoreo continuo durante todo el año. Lorenzo definió aquella coordinación entre ambos observadores como un excelente trabajo en equipo que terminó dando frutos. Dentro de esa cadena, su aporte consistió en la identificación, la elaboración de los informes técnicos y de video, la evaluación sobre si el futbolista tenía nivel para la liga inglesa y el contacto inicial con su agente, manteniéndose al margen de las negociaciones&nbsp;contractuales.
-          </p>
-
-          <h3>Un perfil "Premier" y la ecuación entre precio y certeza</h3>
-
-          <p>
-            En los reportes previos, Lorenzo destacó que Rayan reunía condiciones muy "Premier": más allá de ser un delantero técnico y rápido, sobresalía especialmente por su zancada. Su consolidación en el Brasileirão con apenas 19 años y en un club de alta exigencia como Vasco da Gama terminó de validar la&nbsp;apuesta.
+            Lorenzo lo vio por primera vez desde su casa, durante el Sudamericano Sub-17 de 2023, que Brasil ganó con cinco goles del delantero. En el Bournemouth el scouting se organizaba por regiones: Lorenzo cubría las otras nueve ligas sudamericanas y Brasil quedaba a cargo de un scout portugués. Igual, él seguía a la selección brasileña en los torneos continentales, que funcionan como un primer filtro enorme para los clubes de la Premier&nbsp;League.
           </p>
 
           <p>
-            Ese año de explosión elevó su cotización de unos supuestos 10 millones a cerca de 30 millones. Lejos de ser un freno, el salto económico ilustró una lógica habitual en Inglaterra y Europa: muchos clubes prefieren esperar un poco más y pagar una cifra superior con tal de minimizar el riesgo, ya que contar con mayor volumen de información en una liga competitiva otorga más certeza sobre el rendimiento&nbsp;futuro.
+            En el Sudamericano Sub-20 de 2025 volvió a verlo, esta vez en vivo, y desde entonces el jugador quedó bajo monitoreo permanente. Lorenzo se ocupó de identificarlo, armar los informes técnicos y de video, evaluar si tenía nivel para Inglaterra y hacer el primer contacto con su agente. Las negociaciones no pasaron por él. Para el scout, esa coordinación con su colega fue un trabajo en equipo que terminó dando&nbsp;resultado.
           </p>
 
-          <h3>Cómo seducir frente a los gigantes y el valor del vestuario</h3>
+          <h3>Un chico de Vasco</h3>
 
           <p>
-            Rayan despertaba el interés de instituciones de mayor peso, pero el Bournemouth logró convencerlo presentándole un proyecto deportivo concreto, demostrándole que conocían en detalle su perfil y asegurándole un lugar dentro de la plantilla. La posibilidad de que se produjera una salida en el plantel abría un hueco clave: a seis meses del Mundial, la perspectiva de sumar minutos reales en la Premier League representaba una oportunidad estratégica tanto para el futbolista como para el&nbsp;club.
-          </p>
-
-          <p>
-            A ese factor deportivo se sumó el entorno. Al igual que el Brighton —un antecedente que el Bournemouth siguió de manera similar—, su condición de club costero del sur de Inglaterra resultaba especialmente atractiva para jugadores sudamericanos. Además, la presencia de compatriotas y otros referentes de la región en el vestuario —como Evanilson, otros futbolistas brasileños, Marcos Senesi (con un rol importante dentro del grupo) y Julio Soler— conformaba un soporte fundamental para acelerar la adaptación cultural y&nbsp;cotidiana.
-          </p>
-
-          <h3>Impacto inmediato y el radar del <em>Top Six</em></h3>
-
-          <p>
-            Los resultados validaron el proceso en cuestión de semanas. Ni bien aterrizó en Inglaterra, Rayan se ganó la titularidad, rindió de forma inmediata con esos cinco goles en cuatro meses, recibió el llamado de la selección de Brasil y terminó jugando como titular en el&nbsp;Mundial.
+            Rayan es hijo de Valkmar, ex defensor del Vasco entre fines de los 90 y principios de los 2000, y llegó a São Januário a los seis años. Debutó en Primera en 2023 y, en tres temporadas, acumuló 25 goles y dos asistencias en 99 partidos. Su 2025 fue el de la explosión: fue clave para que el club llegara a la final de la Copa do Brasil y para que evitara el descenso en el&nbsp;Brasileirão.
           </p>
 
           <p>
-            Hoy, el impacto de aquella operación proyecta un nuevo capítulo en el mercado: según señaló Lorenzo, actualmente podría activarse una cláusula de 100 millones de libras por su pase y los clubes del denominado <em>top six</em> ya deben estar siguiéndolo de&nbsp;cerca.
+            En enero de 2026 pasó al Bournemouth en una operación de hasta 30 millones de libras (unos 35 millones de euros), la venta más cara de la historia del&nbsp;Vasco.
           </p>
+
+          <h3>Un perfil "muy Premier" y la cuenta del mercado</h3>
+
+          <p>
+            En sus reportes, Lorenzo destacó que era un delantero técnico y veloz, con una zancada que lo diferenciaba. Para él, tenía un estilo muy de Premier League. Su consolidación en el Brasileirão a los 19 años, en un club tan exigente como el Vasco, terminó de confirmar la&nbsp;apuesta.
+          </p>
+
+          <p>
+            Ese año de explosión llevó su cotización de unos 10 millones a cerca de 30. No fue un freno. En Inglaterra es habitual que los clubes prefieran esperar y pagar más a cambio de correr menos riesgo, porque con más información en una liga competitiva hay más certezas sobre cómo va a rendir el&nbsp;jugador.
+          </p>
+
+          <h3>Cómo ganarles a los grandes</h3>
+
+          <p>
+            Rayan tenía el interés de clubes de mayor peso, pero el Bournemouth lo convenció con un proyecto concreto. Le mostró que conocía su perfil en detalle y le aseguró un lugar en el plantel. A seis meses del Mundial, sumar minutos en la Premier League era una oportunidad clave tanto para el jugador como para el&nbsp;club.
+          </p>
+
+          <p>
+            También pesó el entorno. Como el Brighton, el Bournemouth es un club costero del sur de Inglaterra, algo que atrae a los sudamericanos. Y en el vestuario ya estaban Evanilson, otros brasileños, el argentino Marcos Senesi y Julio Soler, un sostén importante para acelerar la&nbsp;adaptación.
+          </p>
+
+          <h3>Su rendimiento en la Premier League</h3>
+
+          <p>
+            Debutó el 31 de enero de 2026 ante Wolverhampton, con 19 años y 181 días, y lo hizo con una asistencia. Una semana más tarde convirtió su primer gol en el 1-1 con Aston Villa, en el segundo tiempo, y tres días después volvió a marcar en la victoria 2-1 sobre Everton. Con ese arranque se convirtió en el tercer adolescente de la historia de la Premier League con un gol o una asistencia en cada uno de sus tres primeros partidos, y en el sudamericano más joven en anotar o asistir en sus dos primeras&nbsp;apariciones.
+          </p>
+
+          <p>
+            Terminó la temporada 2025/26 con cinco goles y dos asistencias en 13 encuentros de liga, once de ellos como titular, con 28 remates, ocho al arco. El Bournemouth cerró sexto y se clasificó a la Europa League. Carlo Ancelotti lo convocó a la selección de Brasil y fue titular en el&nbsp;Mundial.
+          </p>
+
+          <div class="tabla-wrap">
+            <table class="tabla-datos">
+              <thead>
+                <tr>
+                  <th>Competencia</th>
+                  <th class="num">Partidos</th>
+                  <th class="num">Goles</th>
+                  <th class="num">Asistencias</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Premier League 2025/26</td>
+                  <td class="num">13</td>
+                  <td class="num">5</td>
+                  <td class="num">2</td>
+                </tr>
+                <tr>
+                  <td>Premier League 2026/27 (primeros 11 partidos)</td>
+                  <td class="num">11</td>
+                  <td class="num">1</td>
+                  <td class="num">0</td>
+                </tr>
+                <tr>
+                  <td>Europa League 2026/27 (primeros 5 partidos)</td>
+                  <td class="num">5</td>
+                  <td class="num">4</td>
+                  <td class="num">0</td>
+                </tr>
+                <tr class="fila-total">
+                  <td>Total con el Bournemouth, todas las competencias (al 4 de diciembre)</td>
+                  <td class="num">34</td>
+                  <td class="num">11</td>
+                  <td class="num">2</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>
+            En la actual temporada el panorama es distinto. Andoni Iraola se fue al Liverpool y el equipo pasó a manos de Marco Rose, con otra idea de juego. Según contó el propio Rayan a Marca, el español defendía con marca al hombre y buscaba transiciones más directas, mientras que el alemán prefiere defender en zona y tener más la pelota. El resultado colectivo es muy bueno: el Bournemouth es quinto, con 22 puntos en 13 fechas, lleva 12 partidos sin perder, ganó los cinco que jugó en la Europa League y está en cuartos de final de la Copa de la Liga, donde se medirá con el&nbsp;Liverpool.
+          </p>
+
+          <p>
+            A nivel individual, Rayan bajó su producción en la liga, con un solo gol en sus primeros 11 partidos, aunque compensó en Europa con cuatro tantos en cinco presentaciones. Su meta para 2026/27 es llegar a los 15&nbsp;goles.
+          </p>
+
+          <h3>Con la mira de los grandes</h3>
+
+          <p>
+            Rayan reconoció en la misma entrevista que tuvo dudas antes de dejar el Vasco a los 19 años para jugar en la liga más exigente del mundo. Contó que el vestuario lo ayudó mucho desde el primer día y que la asistencia en el debut y el gol en el segundo partido le dieron&nbsp;confianza.
+          </p>
+
+          <p>
+            Ahora, su contrato llega hasta junio de 2031 y su cláusula de rescisión sería de 130 millones de libras, según medios británicos. Lorenzo, en cambio, mencionó una cifra de 100 millones. El delantero admitió que sueña con jugar en un grande de Europa, dijo que está abierto a ofertas si cierra bien la temporada y citó los casos de Dean Huijsen, Antoine Semenyo e Illia Zabarnyi, que dieron el salto a Real Madrid, Manchester City y PSG tras pasar por el Vitality Stadium. Su equipo favorito en Europa es el Real Madrid, por Cristiano Ronaldo, su máximo&nbsp;ídolo.
+          </p>
+
+          <p>
+            Todo eso, mientras los clubes del llamado <em>Top Six</em> lo siguen de&nbsp;cerca.
+          </p>
+
+          <a href="#" class="nota-relacionada" data-page="entrevistas" data-nota="nota-1">
+            <span class="nota-relacionada-media">
+              <!-- TODO: al pegar en Google Sites, si la foto no carga con ruta relativa, reemplazá src por la URL pública de la imagen -->
+              <img src="/assets/aistudio/Gemini_Generated_Image_b82vj1b82vj1b82v_3ea360d1.jpeg" alt="Francisco Lorenzo, ex-scout de AFC Bournemouth en Sudamérica" class="nota-relacionada-img" style="object-position: center 14%;">
+            </span>
+            <span class="nota-relacionada-body">
+              <span class="nota-relacionada-kicker">Leé también · Entrevista</span>
+              <span class="nota-relacionada-titulo">De Montevideo a Bournemouth: el camino de Francisco Lorenzo para ser scout en la Premier&nbsp;League</span>
+              <span class="nota-relacionada-bajada">El ex-scout de Bournemouth en Sudamérica habla sobre su trayectoria, sus casos de éxito como el fichaje de Rayan en su etapa de trabajo con el club de Premier League, que comparó con su experiencia en&nbsp;Peñarol.</span>
+            </span>
+          </a>
         </div>
       </article>`,
         },
@@ -3103,15 +3312,16 @@ ${SITE_FOOTER_HTML}
     html: buildSectionPageHtml({
       pageTitle: 'SCOUTEAR - Mercado de pases',
       sectionName: 'Mercado de pases',
+      prevPageId: 'inicio',
       nextLabel: 'Ir a Cómo scoutea &rarr;',
-      nextTodo: '<!-- TODO: reemplazar por la URL de la página «Cómo scoutea» en Google Sites -->',
+      nextPageId: 'como-scoutea',
       publications: [
         {
           id: 'nota-1',
           kicker: 'NOVIEMBRE 2026',
-          cardTitle: 'Matías Sarué sería el reemplazo de Javier Wainer como Secretario Técnico de&nbsp;Racing',
+          cardTitle: 'Matías Sarue sería el reemplazo de Javier Wainer como Secretario Técnico de&nbsp;Racing',
           cardImageSrc: '/assets/aistudio/2HZD3PUMXMAAg3ZV_60e499a7.jpeg',
-          cardImageAlt: 'Matías Sarué con la Copa Sudamericana y la Recopa Sudamericana en el estadio de Lanús',
+          cardImageAlt: 'Matías Sarue con la Copa Sudamericana y la Recopa Sudamericana en el estadio de Lanús',
           cardImagePosition: 'center 22%',
           cardImageNoBox: true,
           cardSummary:
@@ -3122,88 +3332,257 @@ ${SITE_FOOTER_HTML}
           <span class="section-kicker">MERCADO DE PASES</span>
         </div>
 
-        <h2 class="titulo-nota">Matías Sarué sería el reemplazo de Javier Wainer como Secretario Técnico de&nbsp;Racing</h2>
+        <h2 class="titulo-nota">Matías Sarue sería el reemplazo de Javier Wainer como Secretario Técnico de&nbsp;Racing</h2>
 
         <div class="bajada-nota">
           Tras un 2026 marcado por la crisis deportiva, la dirigencia de Diego Milito busca acompañar la llegada de Guillermo Barros Schelotto con más cambios en el área de&nbsp;fútbol.
         </div>
 
+        <p class="autor-nota">Por Matías Bocchicchio</p>
+
         <div class="cuerpo-texto">
           <figure class="photo-figure-plain">
             <!-- TODO: al pegar en Google Sites, si la foto no carga con ruta relativa, reemplazá src por la URL pública de la imagen -->
-            <img src="/assets/aistudio/2HZD3PUMXMAAg3ZV_60e499a7.jpeg" alt="Matías Sarué con la Copa Sudamericana y la Recopa Sudamericana en el estadio de Lanús" class="photo-img">
+            <img src="/assets/aistudio/2HZD3PUMXMAAg3ZV_60e499a7.jpeg" alt="Matías Sarue con la Copa Sudamericana y la Recopa Sudamericana en el estadio de Lanús" class="photo-img">
             <figcaption class="epigrafe">
-              Matías Sarué en Lanús, donde integró la estructura deportiva campeona de la Copa Sudamericana y la Recopa.
+              Matías Sarue en Lanús, donde integró la estructura deportiva campeona de la Copa Sudamericana y la Recopa.
             </figcaption>
           </figure>
 
           <p>
-            La industria del scouting y las secretarías técnicas del fútbol argentino registró uno de los movimientos más resonantes de este cierre de año en Avellaneda. Con el objetivo de dejar atrás una temporada adversa y reordenar la estructura deportiva de cara a 2027, <strong>Racing Club</strong> resolvió la salida inmediata de <strong>Javier Wainer</strong> como Secretario Técnico y abrió negociaciones avanzadas para incorporar a <strong>Matías Sarué</strong>, quien acaba de desvincularse de FBC Melgar de Perú tras apenas dos meses en el&nbsp;cargo.
+            Racing reordena su área de fútbol de arriba abajo. El club confirmó que Sebastián Saja deja de ser el director deportivo y que Javier Wainer no continúa como secretario técnico, en el marco de una reestructuración de cara a 2027. En ese proceso, según informaron distintos medios, la llegada de Matías Sarue será el primer paso, aunque no como director deportivo, según adelantó el periodista Juan Pablo De Luca. Melgar, de Perú, anunció su salida el 8 de diciembre, apenas mes y medio después de haberlo presentado como director deportivo. Sarue tiene casi 34 años, viene de cuatro temporadas al frente del scouting de Lanús y se espera su presentación oficial en las próximas&nbsp;horas.
           </p>
 
-          <h3>De Wainer a Sarué: un cambio con peso deportivo y político</h3>
+          <h3>Las salidas de Wainer y Saja</h3>
 
           <p>
-            El 12 de noviembre de 2026 se oficializó que <strong>Javier Wainer</strong> dejaba de ser el secretario técnico de la institución con efecto inmediato, luego de poner su renuncia a disposición. Wainer —con trayectoria previa en Bayer Leverkusen y Roma, y artífice del proyecto inicial de scouting en su primer ciclo en el club— había asumido bajo la gestión de Diego Milito para conformar un doble comando junto al director deportivo <strong>Sebastián Saja</strong>, combinando el conocimiento de vestuario del exarquero con la metodología de&nbsp;captación.
-          </p>
-
-          <p>
-            Sin embargo, el funcionamiento interno no alcanzó las expectativas proyectadas. En una decisión tanto deportiva como política, Wainer dejó su puesto en medio de fuertes cuestionamientos al rendimiento de los refuerzos incorporados durante el ciclo —de los cuales apenas un puñado logró consolidarse— y con Saja concentrando el mayor peso en las decisiones y negociaciones. Pese a la salida del secretario técnico, el "Chino" continuará como Director Deportivo al menos durante este mercado de&nbsp;pases.
+            Con pasado en Bayer Leverkusen y Roma, Wainer había llegado con Milito para formar un doble comando con el director deportivo, Sebastián Saja. La idea era combinar el conocimiento de vestuario del ex arquero con la metodología de captación del secretario&nbsp;técnico.
           </p>
 
           <p>
-            Para ocupar ese espacio y trabajar en conjunto con Saja —no en su reemplazo—, el apuntado es <strong>Matías Sarué</strong>. El dirigente viene de forjar una sólida reputación en <strong>Lanús</strong>, club al que arribó a fines de 2022 y donde pasó de scout a jefe del área en 2024. Durante sus cuatro años en el Granate, integró la estructura deportiva de una etapa internacional exitosa que incluyó las semifinales de la Copa Sudamericana 2024, el título de la Copa Sudamericana 2025 y la Recopa Sudamericana&nbsp;2026.
+            La dupla no dio los resultados esperados. A mediados de noviembre trascendió que Wainer no seguía, en medio de una asamblea fallida y de fuertes cuestionamientos a las incorporaciones del ciclo. Pocos refuerzos lograron consolidarse y varios, como Damián Pizarro, terminaron devueltos o cedidos. La dirección deportiva de Saja acumuló fracasos en cuatro mercados de pases y, con el correr del tiempo, el ex arquero concentró la mayor parte del peso en las decisiones y las negociaciones. Esta semana se sumó la salida del propio Saja. El ex arquero anunció su renuncia con una carta en sus redes sociales: dijo que necesita frenar para ocuparse de su salud y devolverle tiempo a su familia después de dos años de dedicación absoluta, y reconoció que los resultados deportivos de 2026 no fueron buenos. Racing lo formalizó con un comunicado en el que agradeció a ambos por el compromiso de estos dos años. Milito había sostenido a Saja en público durante todo el semestre, pese a los rumores de&nbsp;alejamiento.
+          </p>
+
+          <h3>Quién es Matías Sarue</h3>
+
+          <p>
+            El ex-Jefe de Scouting de Lanús empezó en el club como colaborador de Diego Huerta, entonces jefe de la Secretaría Técnica, junto a Agustín Anastasi. Cuando Huerta se fue a Cerro Porteño y Anastasi a Orlando City, él quedó al frente del área, con Facundo Rodríguez y Matías Petrone como auxiliares. Trabajaban en una oficina dentro del club, analizaban video todos los días y se reunían de manera periódica con los&nbsp;dirigentes.
           </p>
 
           <p>
-            Tras despedirse de Lanús en octubre para asumir como Director Deportivo de <strong>Melgar</strong>, el conjunto peruano anunció oficialmente su salida el 8 de diciembre ante una "importante oportunidad profesional". Un detalle clave explica la velocidad de las charlas con Avellaneda: Sarué mantiene un vínculo personal con <strong>Kevin Feldman</strong>, secretario general de Racing, y ya había sido consultado por él en mercados anteriores incluso mientras Saja y Wainer integraban la&nbsp;estructura.
-          </p>
-
-          <h3>El contexto de la decisión: crisis de resultados y nuevo entrenador</h3>
-
-          <p>
-            El recambio en la Secretaría Técnica no es un hecho aislado, sino la consecuencia directa de un <strong>2026 crítico</strong> para La Academia, considerado uno de los peores años deportivos del club desde 2013-2014. La eliminación en fase de grupos de la Copa Sudamericana (en una zona compartida con Caracas, Botafogo e Independiente Petrolero), la conflictiva salida de Gustavo Costas, el breve y fallido ciclo de Juan Pablo Vojvoda (apenas 13 partidos) y un cierre de torneo en el vigésimo puesto sobre 30 equipos dejaron a Racing fuera de las competencias internacionales de&nbsp;2027.
+            En ese período, el Granate llegó a las semifinales de la Sudamericana 2024, ganó la Sudamericana 2025 y la Recopa 2026. Entre los fichajes que se asocian a su gestión figuran aciertos como Nahuel Losada, Ramiro Castillo, José Canale, Sasha Marcich y Agustín Cardozo. También hubo errores, como los de Augusto Lotti, Franco Watson, Alexis Canelo y Jonathan&nbsp;Torres.
           </p>
 
           <p>
-            Ante ese escenario, la conducción de Diego Milito apostó por una reestructuración profunda que incluye la llegada de <strong>Guillermo Barros Schelotto</strong> como nuevo entrenador. El "Mellizo", quien trabajó con directores deportivos en sus clubes anteriores —factor que también respalda la continuidad de Saja—, firmará por dos años una vez que se desvincule formalmente de Vélez Sarsfield a partir del 15 de diciembre, con la meta de iniciar la pretemporada el 14 de&nbsp;diciembre.
+            Tiene licencia de entrenador CONMEBOL PRO, es analista de sistemas por ORT y periodista deportivo recibido en TEA. Antes de Lanús fue ayudante de campo y analista táctico en Santamarina de Tandil, colaboraba con el analista del cuerpo técnico de Gabriel Heinze en Argentinos Juniors, entrenó juveniles en Defensores de Belgrano y trabajó en videoanálisis en Palestino y Ñublense, de Chile. En octubre dejó Lanús para asumir como director deportivo de Melgar, un ciclo que duró poco más de un&nbsp;mes.
           </p>
 
           <p>
-            Con el cuerpo técnico ya dialogando sobre el armado del plantel —con nombres en carpeta como <strong>Cristian Pavón</strong> (libre de Gremio el 31 de diciembre) y <strong>Matías Pellegrini</strong>, además de charlas exploratorias por <strong>Carlos Alcaraz</strong> y sondeos complejos por <strong>Rodrigo De Paul</strong>—, la eventual llegada de Sarué apunta a profesionalizar la toma de decisiones en un mercado que estará fuertemente condicionado por las ventas que pueda concretar el&nbsp;club.
+            También conoce a Milito de su paso por Racing, cuando el actual presidente era secretario técnico, entre fines de 2017 y 2020. Según trascendió, Sarue mantiene además un vínculo personal con Kevin Feldman, secretario general del club, que ya lo había consultado en mercados anteriores. Con la salida de Saja, el área deportiva queda sin su cabeza. Según De Luca, Sarue no ocupará el cargo de director deportivo, sino que su llegada marcará el comienzo del proceso de&nbsp;reestructuración.
           </p>
 
-          <!-- RECUADRO AZUL MARINO: El saldo reciente de Racing en el mercado -->
-          <div class="recuadro-azul">
-            <h3 class="recuadro-titulo">El saldo reciente de Racing en el mercado (2025/26 – 2026/27)</h3>
-            <p>
-              Los últimos dos períodos de transferencias reflejan una alta rotación de plantel, con inversiones relevantes y salidas millonarias que no evitaron el desplome&nbsp;deportivo:
-            </p>
-            <ul>
-              <li>
-                <strong>Temporada 2025/26:</strong>
-                <ul>
-                  <li>
-                    <strong>Altas destacadas:</strong> Tomás Conechny (3,00 M€), Matko Miljevic (2,60 M€), Elías Torres (2,60 M€), Alan Forneris (1,05 M€), Duván Vergara (850 mil €), Adrián Fernández (678 mil €), Franco Pardo (640 mil €), Valentín Carboni (cesión desde Inter) y Marcos Rojo (libre desde&nbsp;Boca).
-                  </li>
-                  <li>
-                    <strong>Bajas destacadas:</strong> Maximiliano Salas a River (8,00 M€), Juan Nardoni a Grêmio (6,75 M€), Johan Carbonero a Internacional (3,41 M€), Agustín Almendra a Necaxa (2,15 M€), Adrián Balboa a Pari NN (840 mil €), más las cesiones de Richard Sánchez y Ramiro&nbsp;Degregorio.
-                  </li>
-                </ul>
-              </li>
-              <li>
-                <strong>Temporada 2026/27:</strong>
-                <ul>
-                  <li>
-                    <strong>Altas destacadas:</strong> Matías Pérez (Cerro Porteño, 2,35 M€), Gastón Lodico (Instituto, 1,75 M€), Ulises Ortegoza (Talleres, 1,30 M€), Leandro Córdoba (Racing de Córdoba, 560 mil €), Alfonso Espino y Matías Kranevitter (libres), y las cesiones de Juan Barinaga (Boca), Leonel Pérez (Grêmio) y Lautaro Díaz&nbsp;(Cruzeiro).
-                  </li>
-                  <li>
-                    <strong>Bajas destacadas:</strong> Santiago Sosa a Vasco da Gama (6,05 M€), Gabriel Rojas a Cruzeiro (5,25 M€), Franco Pardo a Santos Laguna (1,75 M€), Baltasar Rodríguez a Estudiantes LP (1,75 M€), Bruno Zuculini (314 mil €) y Gastón Martirena (cesión) a Nacional, Agustín García Basso y Marcos Rojo (libres), y múltiples préstamos (Tomás Pérez, Santiago Solari, Tobías Rubio, Gonzalo Reyna y Gonzalo&nbsp;Sosa).
-                  </li>
-                </ul>
-              </li>
-            </ul>
+          <h3>El contexto de crisis en Avellaneda</h3>
+
+          <p>
+            El recambio llega después de uno de los peores años de Racing desde 2013. El equipo quedó eliminado en la fase de grupos de la Copa Sudamericana, en una zona compartida con Caracas, Botafogo e Independiente Petrolero. Gustavo Costas se fue en medio de un clima conflictivo, el ciclo de Juan Pablo Vojvoda duró apenas 13 partidos y el torneo cerró con el equipo en el puesto 20 sobre 30. Resultado: el club jugará 2027 sin competencias&nbsp;internacionales.
+          </p>
+
+          <p>
+            Ante ese escenario, Milito apostó por una reestructuración profunda. Guillermo Barros Schelotto dejó Vélez el 2 de diciembre, después de 20 meses, 74 partidos y dos títulos (la Supercopa Argentina y la Supercopa Internacional), y tiene un acuerdo de palabra con Milito para dirigir a Racing hasta el 31 de diciembre de 2028, cuando termina el mandato del presidente. El club buscaría presentarlo antes del 14 de diciembre, cuando el plantel regresa de las vacaciones para iniciar la pretemporada, y todavía no hay comunicado oficial sobre su&nbsp;llegada.
+          </p>
+
+          <p>
+            El cuerpo técnico ya conversa sobre el armado del equipo. Entre los nombres que suenan están Cristian Pavón, que quedaría libre de Gremio el 31 de diciembre, Matías Pellegrini, Carlos Alcaraz y Marcelino Moreno. También hubo sondeos complejos por Rodrigo De Paul. Con un mercado condicionado por las ventas que logre concretar el club, la llegada de Sarue apunta a darle un perfil más profesional a la toma de&nbsp;decisiones.
+          </p>
+
+          <a href="#" class="nota-relacionada" data-page="columnas-de-opinion" data-nota="nota-1">
+            <span class="nota-relacionada-media">
+              <!-- TODO: al pegar en Google Sites, si la foto no carga con ruta relativa, reemplazá src por la URL pública de la imagen -->
+              <img src="/assets/aistudio/FIRMA_COLUMNA_DE_OPINION_3b23875e.jpg" alt="Matías Bocchicchio, autor de la columna de opinión" class="nota-relacionada-img" style="object-position: center 12%;">
+            </span>
+            <span class="nota-relacionada-body">
+              <span class="nota-relacionada-kicker">Leé también · Columna de opinión</span>
+              <span class="nota-relacionada-titulo">Los clubes argentinos deberían invertir en scouting para tener éxito en los mercados de&nbsp;pases</span>
+              <span class="nota-relacionada-bajada">Demostración mediante casos concretos de por qué invertir en scouting tiene un impacto positivo en los resultados deportivos y aumenta los&nbsp;ingresos de&nbsp;instituciones gestionadas&nbsp;profesionalmente.</span>
+            </span>
+          </a>
+
+          <h3>El balance de los últimos mercados</h3>
+
+          <p>
+            Los recientes períodos de pases de La Academia dieron mucho de qué hablar, con ventas por mucho más dinero de lo que se invirtió en reemplazos que no estuvieron a la altura. Estos son los diez fichajes y las diez ventas más caras, ordenados de mayor a&nbsp;menor.
+          </p>
+
+          <div class="balance-mercado" aria-label="Balance de ventas y fichajes de Racing en los últimos mercados">
+            <div class="balance-resumen">
+              <div class="balance-kpi ventas">
+                <div class="balance-kpi-label">Total 10 ventas principales</div>
+                <div class="balance-kpi-val">36,3 millones €</div>
+              </div>
+              <div class="balance-kpi fichajes">
+                <div class="balance-kpi-label">Total 10 fichajes principales</div>
+                <div class="balance-kpi-val">16,8 millones €</div>
+              </div>
+            </div>
+
+            <div class="balance-grid">
+              <div>
+                <h4 class="balance-col-titulo">Ventas (en millones de €)</h4>
+                <div class="balance-lista">
+                  <div class="balance-fila">
+                    <div class="balance-fila-top">
+                      <span class="balance-jugador">1. Maximiliano Salas <span class="balance-detalle">· River</span></span>
+                      <span class="balance-monto">8,00 M€</span>
+                    </div>
+                    <div class="balance-track"><div class="balance-bar-ventas" style="width: 100%;"></div></div>
+                  </div>
+                  <div class="balance-fila">
+                    <div class="balance-fila-top">
+                      <span class="balance-jugador">2. Juan Nardoni <span class="balance-detalle">· Grêmio</span></span>
+                      <span class="balance-monto">6,75 M€</span>
+                    </div>
+                    <div class="balance-track"><div class="balance-bar-ventas" style="width: 84.4%;"></div></div>
+                  </div>
+                  <div class="balance-fila">
+                    <div class="balance-fila-top">
+                      <span class="balance-jugador">3. Santiago Sosa <span class="balance-detalle">· Vasco da Gama</span></span>
+                      <span class="balance-monto">6,05 M€</span>
+                    </div>
+                    <div class="balance-track"><div class="balance-bar-ventas" style="width: 75.6%;"></div></div>
+                  </div>
+                  <div class="balance-fila">
+                    <div class="balance-fila-top">
+                      <span class="balance-jugador">4. Gabriel Rojas <span class="balance-detalle">· Cruzeiro</span></span>
+                      <span class="balance-monto">5,25 M€</span>
+                    </div>
+                    <div class="balance-track"><div class="balance-bar-ventas" style="width: 65.6%;"></div></div>
+                  </div>
+                  <div class="balance-fila">
+                    <div class="balance-fila-top">
+                      <span class="balance-jugador">5. Johan Carbonero <span class="balance-detalle">· Internacional</span></span>
+                      <span class="balance-monto">3,41 M€</span>
+                    </div>
+                    <div class="balance-track"><div class="balance-bar-ventas" style="width: 42.6%;"></div></div>
+                  </div>
+                  <div class="balance-fila">
+                    <div class="balance-fila-top">
+                      <span class="balance-jugador">6. Agustín Almendra <span class="balance-detalle">· Necaxa</span></span>
+                      <span class="balance-monto">2,15 M€</span>
+                    </div>
+                    <div class="balance-track"><div class="balance-bar-ventas" style="width: 26.9%;"></div></div>
+                  </div>
+                  <div class="balance-fila">
+                    <div class="balance-fila-top">
+                      <span class="balance-jugador">7. Franco Pardo <span class="balance-detalle">· Santos Laguna</span></span>
+                      <span class="balance-monto">1,75 M€</span>
+                    </div>
+                    <div class="balance-track"><div class="balance-bar-ventas" style="width: 21.9%;"></div></div>
+                  </div>
+                  <div class="balance-fila">
+                    <div class="balance-fila-top">
+                      <span class="balance-jugador">7. Baltasar Rodríguez <span class="balance-detalle">· Estudiantes (LP)</span></span>
+                      <span class="balance-monto">1,75 M€</span>
+                    </div>
+                    <div class="balance-track"><div class="balance-bar-ventas" style="width: 21.9%;"></div></div>
+                  </div>
+                  <div class="balance-fila">
+                    <div class="balance-fila-top">
+                      <span class="balance-jugador">9. Adrián Balboa <span class="balance-detalle">· Pari NN</span></span>
+                      <span class="balance-monto">0,84 M€</span>
+                    </div>
+                    <div class="balance-track"><div class="balance-bar-ventas" style="width: 10.5%;"></div></div>
+                  </div>
+                  <div class="balance-fila">
+                    <div class="balance-fila-top">
+                      <span class="balance-jugador">10. Bruno Zuculini <span class="balance-detalle">· Nacional</span></span>
+                      <span class="balance-monto">0,31 M€</span>
+                    </div>
+                    <div class="balance-track"><div class="balance-bar-ventas" style="width: 3.9%;"></div></div>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <h4 class="balance-col-titulo">Fichajes (en millones de €)</h4>
+                <div class="balance-lista">
+                  <div class="balance-fila">
+                    <div class="balance-fila-top">
+                      <span class="balance-jugador">1. Tomás Conechny <span class="balance-detalle">· Alavés</span></span>
+                      <span class="balance-monto">3,00 M€</span>
+                    </div>
+                    <div class="balance-track"><div class="balance-bar-fichajes" style="width: 37.5%;"></div></div>
+                  </div>
+                  <div class="balance-fila">
+                    <div class="balance-fila-top">
+                      <span class="balance-jugador">2. Matko Miljevic <span class="balance-detalle">· Huracán</span></span>
+                      <span class="balance-monto">2,60 M€</span>
+                    </div>
+                    <div class="balance-track"><div class="balance-bar-fichajes" style="width: 32.5%;"></div></div>
+                  </div>
+                  <div class="balance-fila">
+                    <div class="balance-fila-top">
+                      <span class="balance-jugador">2. Elías Torres <span class="balance-detalle">· Aldosivi</span></span>
+                      <span class="balance-monto">2,60 M€</span>
+                    </div>
+                    <div class="balance-track"><div class="balance-bar-fichajes" style="width: 32.5%;"></div></div>
+                  </div>
+                  <div class="balance-fila">
+                    <div class="balance-fila-top">
+                      <span class="balance-jugador">4. Matías Pérez <span class="balance-detalle">· Cerro Porteño</span></span>
+                      <span class="balance-monto">2,35 M€</span>
+                    </div>
+                    <div class="balance-track"><div class="balance-bar-fichajes" style="width: 29.4%;"></div></div>
+                  </div>
+                  <div class="balance-fila">
+                    <div class="balance-fila-top">
+                      <span class="balance-jugador">5. Gastón Lodico <span class="balance-detalle">· Instituto</span></span>
+                      <span class="balance-monto">1,75 M€</span>
+                    </div>
+                    <div class="balance-track"><div class="balance-bar-fichajes" style="width: 21.9%;"></div></div>
+                  </div>
+                  <div class="balance-fila">
+                    <div class="balance-fila-top">
+                      <span class="balance-jugador">6. Ulises Ortegoza <span class="balance-detalle">· Talleres</span></span>
+                      <span class="balance-monto">1,30 M€</span>
+                    </div>
+                    <div class="balance-track"><div class="balance-bar-fichajes" style="width: 16.3%;"></div></div>
+                  </div>
+                  <div class="balance-fila">
+                    <div class="balance-fila-top">
+                      <span class="balance-jugador">7. Alan Forneris <span class="balance-detalle">· Colón</span></span>
+                      <span class="balance-monto">1,05 M€</span>
+                    </div>
+                    <div class="balance-track"><div class="balance-bar-fichajes" style="width: 13.1%;"></div></div>
+                  </div>
+                  <div class="balance-fila">
+                    <div class="balance-fila-top">
+                      <span class="balance-jugador">8. Duván Vergara <span class="balance-detalle">· CD América</span></span>
+                      <span class="balance-monto">0,85 M€</span>
+                    </div>
+                    <div class="balance-track"><div class="balance-bar-fichajes" style="width: 10.6%;"></div></div>
+                  </div>
+                  <div class="balance-fila">
+                    <div class="balance-fila-top">
+                      <span class="balance-jugador">9. Adrián Fernández <span class="balance-detalle">· San Telmo</span></span>
+                      <span class="balance-monto">0,68 M€</span>
+                    </div>
+                    <div class="balance-track"><div class="balance-bar-fichajes" style="width: 8.5%;"></div></div>
+                  </div>
+                  <div class="balance-fila">
+                    <div class="balance-fila-top">
+                      <span class="balance-jugador">10. Franco Pardo <span class="balance-detalle">· Unión</span></span>
+                      <span class="balance-monto">0,64 M€</span>
+                    </div>
+                    <div class="balance-track"><div class="balance-bar-fichajes" style="width: 8%;"></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
+
+          <p>
+            Sumando los diez movimientos de cada lista, el club recibió unos 36,3 millones de euros por ventas y pagó cerca de 16,8 millones por fichajes. Hay una curiosidad en el medio: Franco Pardo llegó por 640 mil euros en 2025/26 y se fue a Santos Laguna por 1,75 millones en 2026/27. La lista no incluye préstamos, cesiones ni jugadores libres, como Marcos Rojo, Alfonso Espino, Matías Kranevitter y Valentín&nbsp;Carboni.
+          </p>
         </div>
       </article>`,
         },
@@ -3218,8 +3597,9 @@ ${SITE_FOOTER_HTML}
     html: buildSectionPageHtml({
       pageTitle: 'SCOUTEAR - Cómo scoutea',
       sectionName: 'Cómo scoutea',
+      prevPageId: 'inicio',
       nextLabel: 'Ir a Sobre nosotros &rarr;',
-      nextTodo: '<!-- TODO: reemplazar por la URL de la página «Sobre nosotros» en Google Sites -->',
+      nextPageId: 'sobre-nosotros',
       publications: [
         {
           id: 'nota-1',
@@ -3243,6 +3623,8 @@ ${SITE_FOOTER_HTML}
           La institución de Sangolquí profesionalizó su dirección deportiva con perfiles académicos, referentes históricos y especialistas internacionales para sostener un modelo que forma, compite y&nbsp;exporta.
         </div>
 
+        <p class="autor-nota">Por Matías Bocchicchio</p>
+
         <div class="cuerpo-texto">
           <figure class="photo-figure-plain">
             <!-- TODO: al pegar en Google Sites, si la foto no carga con ruta relativa, reemplazá src por la URL pública de la imagen -->
@@ -3251,90 +3633,83 @@ ${SITE_FOOTER_HTML}
               El plantel de Independiente del Valle celebrando la obtención de la Supercopa Ecuador 2026.
             </figcaption>
           </figure>
+
           <p>
-            Cuando Independiente del Valle aparece en la conversación del fútbol sudamericano, el foco suele posarse en sus ventas millonarias o en la precocidad con la que sus juveniles dan el salto a Europa. Sin embargo, detrás de esa vidriera existe un andamiaje institucional pensado para que ningún área dependa de la improvisación ni del nombre propio de turno. Según detalló Patrick Smith, secretario técnico del primer equipo, en el podcast <em>Fútbol Neto</em>, el club nacido en 2007 como un proyecto social se apoya hoy sobre cuatro pilares: el scouting, la formación futbolística, académica y humana, la infraestructura de primer nivel y la solidez&nbsp;económica.
+            Cuando se habla de Independiente del Valle, el foco suele estar en las ventas millonarias o en los juveniles que saltan a Europa antes de cumplir 18 años. Pero detrás de esa vidriera hay una estructura pensada para que ningún área dependa de la improvisación ni de un nombre propio. Patrick Smith, secretario técnico del primer equipo, la explicó en el podcast <em>Fútbol Neto</em>: el club, que nació como un proyecto social, se apoya en cuatro pilares. Son el scouting, la formación deportiva, académica y humana, la infraestructura de primer nivel y la solidez&nbsp;económica.
           </p>
 
           <p>
-            En ese esquema, el scouting y la dirección deportiva no funcionan como compartimentos aislados ni como oficinas decorativas, sino como el eje que ordena el presente competitivo y el futuro patrimonial de la&nbsp;institución.
+            Los resultados acompañan. En noviembre, el equipo de Joaquín Papa se consagró bicampeón de Ecuador, con 27 triunfos, tres empates y cinco derrotas en 35 partidos, y clasificó a la Copa Libertadores 2027. Fue su tercer título de liga, después de los de 2021 y&nbsp;2025.
           </p>
 
-          <h3>La cúpula política y el doble comando deportivo</h3>
+          <h3>La cúpula y el doble comando</h3>
 
           <p>
-            La estabilidad del proyecto parte desde arriba. La conducción institucional se mantiene desde los orígenes del club con un directorio encabezado por Michel Deller, Santiago Morales —director general— y Franklin Tello, acompañados por la Comisión de Fútbol, lo que garantiza una visión compartida a largo plazo. Ese respaldo político es el que habilita la inversión en áreas técnicas y le otorga peso real a la estructura&nbsp;deportiva.
-          </p>
-
-          <p>
-            Por debajo de la dirigencia, la gestión del fútbol está dividida entre formativas y primera división, con dos directores deportivos. En el plantel profesional, ese rol lo ocupa Luis Fernando Saritama, exfutbolista y gloria de la institución. A su lado trabaja Patrick Smith como secretario técnico del primer equipo, quien llegó al club como licenciado en Economía y dio sus primeros seis meses dentro de la estructura como asistente del gerente de formativas antes de pasar a ser la mano derecha de&nbsp;Saritama.
+            La conducción política es la misma desde los orígenes del proyecto. El directorio lo integran Michel Deller, Santiago Morales (director general) y Franklin Tello, junto a la Comisión de Fútbol. Ese respaldo es el que permite invertir en las áreas técnicas y darle peso real a la estructura&nbsp;deportiva.
           </p>
 
           <p>
-            La combinación no es casual: mientras Saritama aporta la lectura de vestuario y la experiencia de haber jugado, Smith se enfoca en la creación de procesos, protocolos internos, seguimiento del plan de sucesión de juveniles y articulación cotidiana con el cuerpo técnico y el plantel. Para Smith, Independiente del Valle es un club particular en el fútbol sudamericano porque promueve el crecimiento interno de profesionales que no provienen necesariamente del campo de juego y les da un lugar concreto en la mesa de&nbsp;decisiones.
-          </p>
-
-          <h3>El mapa de scouting y la experiencia de Arkaitz Mota</h3>
-
-          <p>
-            El área de captación y análisis de futbolistas está liderada por el español Arkaitz Mota, quien se desempeña como <em>Chief Scout</em> de la institución desde agosto de 2021, abarcando tanto el fútbol profesional como las divisiones formativas. Mota llegó a Ecuador con un recorrido de peso en la élite europea y formativa: trabajó en el departamento de scouting del FC Barcelona entre junio de 2002 y junio de 2007, pasó luego por el departamento de captación nacional e internacional del Real Madrid CF entre 2008 y junio de 2014, y sumó experiencia en la academia Aspire antes de desembarcar en&nbsp;Sangolquí.
+            Por debajo, el fútbol se divide entre formativas y primera división, cada una con su director deportivo. En el plantel profesional el cargo lo ocupa Luis Fernando Saritama, gerente deportivo desde enero de 2025, ex capitán de Deportivo Quito, campeón en 2008, 2009 y 2011, y ex jugador de la selección ecuatoriana. A su lado trabaja Patrick Smith, licenciado en Economía que llegó al club como asistente del gerente de formativas y, a los seis meses, pasó a ser su mano&nbsp;derecha.
           </p>
 
           <p>
-            Bajo su conducción, el club sostiene un trabajo en dos frentes. En el plano local, Mota fue pieza clave en el diseño de una red territorial que cubre todo Ecuador —con especial foco en zonas vulnerables de la costa como Esmeraldas, Valle del Chota y Guayaquil, de donde proviene el 80% de los chicos de formativas— mediante más de 800 escuelas entre franquiciadas y convenidas, además de cuatro centros de alto rendimiento propios distribuidos en el país. Esa estructura busca anticiparse hasta tres años al ingreso a la categoría Sub-12, la más chica del&nbsp;club.
+            La combinación no es casual. Saritama aporta la lectura del vestuario y la experiencia de haber jugado. Smith se encarga de los procesos, los protocolos internos, el plan de sucesión de juveniles y la relación del día a día con el cuerpo técnico y el plantel. Para Smith, el club es singular en Sudamérica porque promueve el crecimiento de profesionales que no vienen del campo de juego y les da un lugar en la mesa de&nbsp;decisiones.
+          </p>
+
+          <h3>El mapa del scouting</h3>
+
+          <p>
+            El área de captación la dirige desde agosto de 2021 el español Arkaitz Mota, jefe de scouting tanto del fútbol profesional como de las formativas. Llegó a Ecuador con un recorrido de peso: pasó por el scouting del Barcelona entre 2002 y 2007, por la captación nacional e internacional del Real Madrid entre 2008 y 2014 y por la academia&nbsp;Aspire.
           </p>
 
           <p>
-            En paralelo, el departamento de scouting trabaja junto a Smith en el plan de sucesión del primer equipo. La premisa es intentar contar con tres futbolistas por posición —siendo el tercero y muchas veces el segundo surgidos de la cantera— y monitorear de forma proactiva distintas ligas sudamericanas durante todo el año. Dada la frecuencia con la que Independiente del Valle transfiere talentos incluso antes de los 18 años, el club necesita tener siempre dos o tres alternativas ya evaluadas por puesto para no quedar desprotegido ante una venta. Además, esa estrategia de captación comienza a replicarse en el esquema multiclub de la institución en Colombia, Panamá y Brasil (donde Mota también participa en el armado de la estrategia en Curitiba junto a su director deportivo, William&nbsp;Thomas).
-          </p>
-
-          <h3>El salto tras visitar Vigo: el nacimiento de <em>Fútbol Intelligence</em></h3>
-
-          <p>
-            Uno de los rasgos más distintivos de la gestión deportiva de Independiente del Valle es su política de puertas abiertas. Así como recibe constantemente a directivos y técnicos de otros países, el club envía a sus profesionales a nutrirse al exterior. En ese marco, Smith viajó tres semanas al Celta de Vigo y mantuvo reuniones con Marco Garcés sobre transformación digital y toma de decisiones basadas en&nbsp;datos.
+            En el plano local, Mota fue pieza clave en una red que cubre todo el país, con foco en zonas vulnerables de la costa como Esmeraldas, el Valle del Chota y Guayaquil, de donde sale el 80% de los chicos de formativas. La componen más de 800 escuelas, entre franquiciadas y convenidas, y cuatro centros de alto rendimiento propios. La idea es anticiparse hasta tres años al ingreso a la Sub-12, la categoría más chica del&nbsp;club.
           </p>
 
           <p>
-            De aquel intercambio surgió la creación del área de <strong>Fútbol Intelligence</strong>, integrada por dos analistas que trabajan de manera remota: uno desde España y un argentino. En diálogo con <em>Scoutear</em>, el protagonista argentino de esa incorporación reveló que se trata de <strong>Roberto Aboian</strong>, quien fue confirmado oficialmente en el cargo el 7 de agosto de 2026. Antes de sumarse a la estructura ecuatoriana, Aboian se desempeñó como analista de datos del Departamento de Scouting en la Secretaría Técnica de Argentinos Juniors (entre abril de 2025 y febrero de 2026) y como analista de video del primer equipo en Liverpool FC de Uruguay (entre enero y mayo de&nbsp;2026).
+            En paralelo, el departamento trabaja con Smith en el plan de sucesión del primer equipo. La premisa es contar con tres futbolistas por puesto, con el segundo o el tercero surgido de la cantera, y seguir de manera permanente varias ligas sudamericanas durante todo el año. Como el club vende talentos incluso antes de que cumplan 18, necesita tener siempre dos o tres alternativas evaluadas en cada posición. Esa estrategia empieza a replicarse en el esquema multiclub, que incluye proyectos en Colombia, Panamá y Brasil. En Curitiba, Mota participa en el armado junto al director deportivo William&nbsp;Thomas.
+          </p>
+
+          <h3>Fútbol Intelligence: el salto después de Vigo</h3>
+
+          <p>
+            Independiente del Valle recibe todo el tiempo a dirigentes y técnicos de otros países, y también manda a su gente a aprender afuera. En ese marco, Smith viajó tres semanas al Celta de Vigo y se reunió con Marco Garcés para hablar de transformación digital y de decisiones basadas en&nbsp;datos.
           </p>
 
           <p>
-            Consultado sobre su labor diaria dentro del club, Aboian resumió de manera coloquial el alcance de su función: <em>"Es bastante de proyectos, darle orden a scouting (desde la data) y los reportes pre y post partido y un poco ponerme a disposición en el mediano plazo con el cuerpo&nbsp;técnico"</em>.
+            De ese intercambio nació <strong>Fútbol Intelligence</strong>, un área integrada por dos analistas que trabajan a distancia: uno desde España y un argentino, <strong>Roberto Aboian</strong>, confirmado en el cargo el 7 de agosto de 2026. Aboian venía de Argentinos Juniors, donde fue analista de datos del departamento de scouting entre abril de 2025 y febrero de 2026, y de Liverpool de Uruguay, donde trabajó como analista de video del primer equipo entre enero y mayo de este&nbsp;año.
           </p>
 
           <p>
-            Su testimonio coincide con la estructura que describió Smith en <em>Fútbol Neto</em>. Por un lado, el área de <em>Fútbol Intelligence</em> elabora informes prepartido y, fundamentalmente, reportes postpartido que sirven para que Saritama, Smith y el entrenador —actualmente Joaquín Papa— evalúen al día siguiente si el equipo cumplió con el modelo de juego institucional más allá del resultado. Por el otro, traduce a métricas específicas el perfil de jugador que el club busca por cada posición —definido en conjunto entre Mota, el entrenador y la secretaría técnica— para filtrar futbolistas en ligas donde los scouts no alcanzan a cubrir la totalidad de los&nbsp;partidos.
-          </p>
-
-          <h3>Blindar el método más allá de los nombres</h3>
-
-          <p>
-            La incorporación de un área de datos responde a la misma lógica que atraviesa a toda la organización: evitar que las decisiones queden atadas únicamente a la intuición, al estado emocional del momento o al paso transitorio de un cuerpo técnico. Como los entrenadores que triunfan en Independiente del Valle suelen dar el salto al exterior en plazos de entre un año y medio y dos años, la dirección deportiva creó departamentos estandarizados para que el conocimiento permanezca en la&nbsp;institución.
+            Consultado por <em>Scoutear</em>, Aboian explicó que su tarea está centrada en proyectos. Consiste en ordenar el área de scouting desde los datos, elaborar los reportes previos y posteriores a los partidos y, a mediano plazo, ponerse a disposición del cuerpo&nbsp;técnico.
           </p>
 
           <p>
-            Con ese mismo objetivo funcionan otras piezas clave del&nbsp;organigrama:
+            Eso coincide con lo que describió Smith en <em>Fútbol Neto</em>. Por un lado, el área prepara informes previos y, sobre todo, reportes posteriores, que al día siguiente usan Saritama, Smith y el entrenador para evaluar si el equipo cumplió con el modelo de juego, más allá del resultado. Por otro, traduce a métricas el perfil que el club busca en cada posición, definido entre Mota, el técnico y la secretaría técnica, para filtrar jugadores en ligas que los scouts no llegan a cubrir por&nbsp;completo.
           </p>
 
-          <ul>
-            <li>
-              <strong>Departamento de Rendimiento Deportivo:</strong> Creado junto al readaptador Alberto Ciegata, nuclea nutrición, preparación física, área médica, recuperación de lesiones y análisis de cargas por GPS para que la metodología física pertenezca al club y no al preparador físico de&nbsp;turno.
-            </li>
-            <li>
-              <strong>Área de Metodología y Balón Parado:</strong> Vigente desde 2016 bajo una línea unificada, sumó recientemente una columna específica de pelota parada mediante una consultoría en cuatro etapas con el especialista portugués Rui Sousa. Allí trabajan de forma articulada el departamento de scouting, el de datos, el asistente institucional Jairo Campos —encargado de retener ese conocimiento dentro del club— y Nacho Rizo, integrante del cuerpo técnico de&nbsp;Papa.
-            </li>
-            <li>
-              <strong>Evaluación psicológica y contención humana:</strong> En el primer equipo, Smith trabajó junto al psicólogo del club para documentar un protocolo de entrevistas personales previas al fichaje, validando el entorno familiar y la personalidad del jugador. En formativas, el área <strong>IDV Raíces</strong> asiste el desarraigo de los 220 jugadores y 80 jugadoras que viven, estudian y se alimentan todo el año dentro del&nbsp;predio.
-            </li>
-          </ul>
-
-          <h3>El valor real dentro del modelo de club</h3>
+          <h3>Blindar el método</h3>
 
           <p>
-            En Independiente del Valle, el scouting y el análisis no compiten con el ojo futbolero ni con el vestuario: conviven como herramientas obligatorias dentro de un mismo sistema. La evaluación en video y la entrevista personal siguen teniendo un peso determinante para cerrar una contratación, pero los datos ordenan la búsqueda, amplían el radar y permiten evaluar objetivamente el propio modelo de&nbsp;juego.
+            Los entrenadores que triunfan en Independiente del Valle suelen dar el salto al exterior en un plazo de año y medio o dos. Por eso la dirección deportiva armó departamentos estandarizados, para que el conocimiento se quede en la institución cuando se va el técnico de&nbsp;turno.
           </p>
 
           <p>
-            La confirmación de perfiles jóvenes y especializados como el de Roberto Aboian, sumada a la continuidad de referentes de trayectoria internacional como Arkaitz Mota y al doble comando de Saritama y Smith, deja en claro por qué el club se consolidó como referencia continental: en Sangolquí, la secretaría técnica no es un accesorio de mercado, sino la garantía de que el proyecto siga produciendo y compitiendo sin perder su&nbsp;identidad.
+            Uno es el Departamento de Rendimiento Deportivo, creado junto al readaptador Alberto Ciegata, que reúne nutrición, preparación física, área médica, recuperación de lesiones y análisis de cargas con GPS. Así, la metodología física es del club y no del preparador físico del momento. Otro es el área de Metodología y Balón Parado, que funciona con una línea unificada desde 2016 y sumó hace poco una columna dedicada a la pelota parada, con una consultoría en cuatro etapas del especialista portugués Rui Sousa. En ese trabajo participan scouting, datos, el asistente institucional Jairo Campos, que se ocupa de retener el conocimiento dentro del club, e Ignacio Rizzo, del cuerpo técnico de&nbsp;Papa.
+          </p>
+
+          <p>
+            La contención humana también está estructurada. En el primer equipo, Smith trabajó con el psicólogo del club en un protocolo de entrevistas personales previas al fichaje, para conocer el entorno familiar y la personalidad del jugador. En formativas, el área <strong>IDV Raíces</strong> acompaña el desarraigo de los 220 jugadores y las 80 jugadoras que viven, estudian y comen todo el año dentro del&nbsp;predio.
+          </p>
+
+          <h3>El valor del scouting dentro del modelo</h3>
+
+          <p>
+            En Independiente del Valle, el scouting y el análisis de datos no compiten con el ojo del entrenador ni con el vestuario. Conviven dentro del mismo sistema. El video y la entrevista personal siguen pesando mucho a la hora de cerrar una contratación, pero los datos ordenan la búsqueda, amplían el radar y permiten evaluar el propio modelo de&nbsp;juego.
+          </p>
+
+          <p>
+            Ese equilibrio explica por qué el club se volvió una referencia continental. En Sangolquí, la secretaría técnica no es un accesorio del mercado de pases, sino la garantía de que el proyecto siga produciendo y compitiendo sin perder su&nbsp;identidad.
           </p>
         </div>
       </article>`,
@@ -3651,20 +4026,10 @@ ${SITE_FOOTER_CSS}
       <section class="bloque-redes">
         <h2 class="titulo-redes">Seguinos en redes sociales</h2>
         <div class="grid-redes">
-          <!-- TODO: reemplazar [COMPLETAR] por la URL de Instagram de SCOUTEAR -->
-          <a href="[COMPLETAR]" target="_blank" rel="noopener" class="btn-social">
+          <a href="https://www.instagram.com/scoutear_revista/" target="_blank" rel="noopener" class="btn-social">
             Instagram
           </a>
-          <!-- TODO: reemplazar [COMPLETAR] por la URL de Spotify de SCOUTEAR -->
-          <a href="[COMPLETAR]" target="_blank" rel="noopener" class="btn-social">
-            Spotify
-          </a>
-          <!-- TODO: reemplazar [COMPLETAR] por la URL de TikTok de SCOUTEAR -->
-          <a href="[COMPLETAR]" target="_blank" rel="noopener" class="btn-social">
-            TikTok
-          </a>
-          <!-- TODO: reemplazar [COMPLETAR] por la URL de YouTube de SCOUTEAR -->
-          <a href="[COMPLETAR]" target="_blank" rel="noopener" class="btn-social">
+          <a href="https://www.youtube.com/channel/UCysdUHHjwsV3RuZhrVO3-cA" target="_blank" rel="noopener" class="btn-social">
             YouTube
           </a>
         </div>
@@ -3726,13 +4091,11 @@ ${SITE_FOOTER_CSS}
       </section>
 
       <nav class="nav-acciones" aria-label="Navegación de página">
-        <!-- TODO: reemplazar por la URL de la página «Secciones» en Google Sites -->
-        <a href="#" target="_top" class="btn-nav btn-nav-outline">
-          &larr; Volver a Secciones
+        <a href="#" class="btn-nav btn-nav-outline" data-page="inicio">
+          &larr; Volver a Inicio
         </a>
 
-        <!-- TODO: reemplazar por la URL de la página «Sobre nosotros» en Google Sites -->
-        <a href="#" target="_top" class="btn-nav btn-nav-solid">
+        <a href="#" class="btn-nav btn-nav-solid" data-page="sobre-nosotros">
           Conocer Sobre Nosotros &rarr;
         </a>
       </nav>
@@ -3749,7 +4112,7 @@ ${SITE_FOOTER_HTML}
     id: 'sobre-nosotros',
     number: 9,
     name: 'Sobre nosotros',
-    description: 'Qué es SCOUTEAR, qué encuentra y qué no, público, periodicidad, voces y pie institucional UB.',
+    description: 'Qué es SCOUTEAR, ejes de cobertura, público y alcance editorial y equipo.',
     html: `<!DOCTYPE html>
 <html lang="es">
 <head>
@@ -3860,143 +4223,51 @@ ${SITE_FOOTER_HTML}
       margin-bottom: 14px;
     }
 
-    /* Grilla de Qué es y Qué no es */
-    .grid-alcance {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
-      margin: 18px 0;
+    .parrafo:last-child {
+      margin-bottom: 0;
     }
 
-    .box-alcance {
-      border-radius: 4px;
-      padding: 16px;
-    }
-
-    .box-si {
-      background-color: #F0F7F2;
-      border-left: 4px solid #2E8540;
-    }
-
-    .box-no {
-      background-color: #FDF3F3;
-      border-left: 4px solid #C53030;
-    }
-
-    .box-alcance h3 {
-      font-family: var(--fuente-titulo);
-      font-size: 1rem;
-      font-weight: 700;
-      font-style: italic;
-      text-transform: uppercase;
-      margin-bottom: 8px;
-    }
-
-    .box-si h3 {
-      color: #1A5328;
-    }
-
-    .box-no h3 {
-      color: #9B2C2C;
-    }
-
-    .box-alcance ul {
-      padding-left: 20px;
-      font-size: 0.95rem;
-      color: #2D3E52;
-    }
-
-    .box-alcance li {
-      margin-bottom: 6px;
-    }
-
-    /* Ficha de identidad y formato */
-    .grid-datos {
+    .grid-datos-2 {
       display: grid;
       grid-template-columns: 1fr;
       gap: 14px;
-      margin-top: 16px;
+      margin-top: 14px;
     }
 
     .item-dato {
       background-color: #FAFCFE;
       border: 1px solid var(--borde-suave);
+      border-left: 4px solid var(--azul-medio);
       border-radius: 3px;
-      padding: 14px;
+      padding: 16px;
     }
 
     .dato-etiqueta {
       font-family: var(--fuente-titulo);
-      font-size: 0.8rem;
+      font-size: 0.92rem;
       font-weight: 700;
+      font-style: italic;
       text-transform: uppercase;
-      color: var(--azul-medio);
-      letter-spacing: 1px;
-      margin-bottom: 4px;
+      color: var(--azul-marino);
+      letter-spacing: 0.6px;
+      margin-bottom: 6px;
     }
 
     .dato-valor {
+      font-weight: 400;
+      color: #2D3E52;
+      font-size: 0.96rem;
+      line-height: 1.55;
+    }
+
+    .equipo-mail {
+      color: var(--azul-medio);
       font-weight: 700;
-      color: var(--texto-oscuro);
-      font-size: 1rem;
+      text-decoration: none;
     }
 
-    /* Voces de la edición */
-    .grid-voces {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-      margin-top: 14px;
-    }
-
-    .card-voz {
-      background-color: #FAFCFE;
-      border: 1px solid var(--borde-suave);
-      border-radius: 3px;
-      padding: 14px 16px;
-    }
-
-    .voz-nombre {
-      font-family: var(--fuente-titulo);
-      font-size: 1.05rem;
-      font-weight: 700;
-      font-style: italic;
-      color: var(--azul-marino);
-      margin-bottom: 2px;
-    }
-
-    .voz-rol {
-      font-size: 0.9rem;
-      color: #4A5B70;
-    }
-
-    /* Pie institucional Universidad de Belgrano */
-    .pie-universidad {
-      background-color: var(--azul-marino);
-      color: var(--blanco);
-      border-radius: 4px;
-      padding: 20px;
-      text-align: center;
-      margin-bottom: 26px;
-    }
-
-    .pie-universidad p {
-      font-family: var(--fuente-titulo);
-      font-size: 0.95rem;
-      font-weight: 700;
-      font-style: italic;
-      letter-spacing: 1px;
-      color: var(--celeste);
-      text-transform: uppercase;
-    }
-
-    .pie-universidad span {
-      display: block;
-      font-family: var(--fuente-cuerpo);
-      font-size: 0.9rem;
-      color: #E2EAF4;
-      font-style: normal;
-      margin-top: 4px;
+    .equipo-mail:hover {
+      text-decoration: underline;
     }
 
     .nav-acciones {
@@ -4038,13 +4309,7 @@ ${SITE_FOOTER_HTML}
     }
 
     @media (min-width: 680px) {
-      .grid-alcance {
-        grid-template-columns: 1fr 1fr;
-      }
-      .grid-datos {
-        grid-template-columns: repeat(3, 1fr);
-      }
-      .grid-voces {
+      .grid-datos-2 {
         grid-template-columns: repeat(2, 1fr);
       }
     }
@@ -4062,88 +4327,58 @@ ${SITE_FOOTER_CSS}
         <p class="parrafo">
           <strong>SCOUTEAR</strong> es una publicación periodística especializada dedicada a visibilizar y analizar el trabajo de los scouts (ojeadores) y su interacción con los distintos estamentos de la industria del fútbol: secretarías técnicas, cuerpos técnicos, analistas de datos, directivos y empresas de tecnología aplicada al deporte.
         </p>
+      </section>
 
-        <!-- QUÉ ENCUENTRA Y QUÉ NO EL LECTOR -->
-        <div class="grid-alcance">
-          <div class="box-alcance box-si">
-            <h3>Qué vas a encontrar</h3>
-            <ul>
-              <li>Procesos de selección y trabajo de scouts en clubes del exterior.</li>
-              <li>Entrevistas a profesionales sobre metodologías de captación y mercados.</li>
-              <li>Crónicas sobre la gestión formativa en clubes profesionales.</li>
-              <li>Análisis económico y rentabilidad de la inversión en scouting.</li>
-            </ul>
+      <!-- QUÉ ABORDAMOS -->
+      <section class="seccion-card">
+        <h2 class="titulo-card">Qué abordamos en cada publicación</h2>
+        <div class="grid-datos-2">
+          <div class="item-dato">
+            <div class="dato-etiqueta">Scouting en el exterior</div>
+            <div class="dato-valor">
+              Historias sobre procesos de selección, detección de talento y el trabajo cotidiano de ojeadores en ligas y clubes de todo el mundo.
+            </div>
           </div>
 
-          <div class="box-alcance box-no">
-            <h3>Qué NO vas a encontrar</h3>
-            <ul>
-              <li>No se publican evaluaciones individuales de futbolistas ni informes de scouts.</li>
-              <li>No se publica la actualidad futbolística de jugadores ni el día a día de equipos.</li>
-              <li>No es una plataforma de representación ni intermediación de fichajes.</li>
-            </ul>
+          <div class="item-dato">
+            <div class="dato-etiqueta">Entrevistas en primera persona</div>
+            <div class="dato-valor">
+              Conversaciones en profundidad con profesionales del área sobre metodologías de captación, formación y lectura de mercados.
+            </div>
+          </div>
+
+          <div class="item-dato">
+            <div class="dato-etiqueta">Gestión formativa y secretarías técnicas</div>
+            <div class="dato-valor">
+              Crónicas y radiografías sobre cómo se estructuran las áreas deportivas y el trabajo con futbolistas juveniles en clubes profesionales.
+            </div>
+          </div>
+
+          <div class="item-dato">
+            <div class="dato-etiqueta">Mercado, datos y rentabilidad</div>
+            <div class="dato-valor">
+              Análisis económico y de movimientos de mercado para entender el impacto deportivo y financiero de invertir en scouting.
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- PÚBLICO Y PERIODICIDAD -->
+      <!-- PÚBLICO Y ALCANCE EDITORIAL -->
       <section class="seccion-card">
-        <h2 class="titulo-card">Perfil de la publicación</h2>
-        <div class="grid-datos">
+        <h2 class="titulo-card">Público y alcance editorial</h2>
+        <div class="grid-datos-2">
           <div class="item-dato">
             <div class="dato-etiqueta">A quién está dirigida</div>
             <div class="dato-valor">
-              Profesionales e interesados en el scouting, hispanohablantes, principalmente argentinos.
+              Profesionales de la industria, estudiantes e interesados en el scouting y la dirección deportiva, dentro del público hispanohablante y con foco principal en Argentina.
             </div>
           </div>
 
           <div class="item-dato">
-            <div class="dato-etiqueta">Periodicidad</div>
+            <div class="dato-etiqueta">Enfoque y límites del proyecto</div>
             <div class="dato-valor">
-              Trimestral.
+              El eje está puesto en los procesos, estructuras e historias de trabajo: no publicamos evaluaciones individuales de futbolistas, actualidad de partidos ni servicios de representación o intermediación de pases.
             </div>
-          </div>
-
-          <div class="item-dato">
-            <div class="dato-etiqueta">Tono editorial</div>
-            <div class="dato-valor">
-              Periodístico, formal, riguroso y especializado.
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- LAS VOCES DE ESTA EDICIÓN -->
-      <section class="seccion-card">
-        <h2 class="titulo-card">Las voces de esta edición (Noviembre 2026)</h2>
-        <p class="parrafo">
-          Los testimonios y fuentes directas que hicieron posible las investigaciones de este número:
-        </p>
-
-        <div class="grid-voces">
-          <div class="card-voz">
-            <div class="voz-nombre">Gabriel Chaves</div>
-            <div class="voz-rol">Scout de Malmö FF (cubre Dinamarca desde Copenhague)</div>
-          </div>
-
-          <div class="card-voz">
-            <div class="voz-nombre">Jaime Segura</div>
-            <div class="voz-rol">Ex-Technical Director y ex-Coordinador de Scouting de Malmö FF</div>
-          </div>
-
-          <div class="card-voz">
-            <div class="voz-nombre">Francisco Lorenzo</div>
-            <div class="voz-rol">Ex-Scout de Sudamérica en AFC Bournemouth (Premier League) y Peñarol</div>
-          </div>
-
-          <div class="card-voz">
-            <div class="voz-nombre">Sebastián Pait</div>
-            <div class="voz-rol">Director de Fútbol de Vélez Sarsfield</div>
-          </div>
-
-          <div class="card-voz">
-            <div class="voz-nombre">Ricardo 'Ricky' Álvarez</div>
-            <div class="voz-rol">Director Deportivo de Vélez Sarsfield</div>
           </div>
         </div>
       </section>
@@ -4151,26 +4386,21 @@ ${SITE_FOOTER_CSS}
       <!-- EL EQUIPO -->
       <section class="seccion-card">
         <h2 class="titulo-card">Equipo</h2>
-        <div class="parrafo">
+        <p class="parrafo">
           <strong>Dirección, Redacción, Edición y Diseño:</strong> Matías Bocchicchio.
-        </div>
+        </p>
+        <p class="parrafo">
+          <strong>Contacto editorial y comercial:</strong> <a href="mailto:revistascoutear@gmail.com" class="equipo-mail">revistascoutear@gmail.com</a>
+        </p>
       </section>
 
-      <!-- PIE INSTITUCIONAL UNIVERSIDAD DE BELGRANO -->
-      <div class="pie-universidad">
-        <p>Proyecto de Habilitación Profesional I</p>
-        <span>Universidad de Belgrano · Buenos Aires, Argentina</span>
-      </div>
-
       <nav class="nav-acciones" aria-label="Navegación de página">
-        <!-- TODO: reemplazar por la URL de la página «Multimedia» en Google Sites -->
-        <a href="#" target="_top" class="btn-nav btn-nav-outline">
-          &larr; Volver a Multimedia
+        <a href="#" class="btn-nav btn-nav-outline" data-page="como-scoutea">
+          &larr; Volver a Cómo scoutea
         </a>
 
-        <!-- TODO: reemplazar por la URL de la página «Contacto» en Google Sites -->
-        <a href="#" target="_top" class="btn-nav btn-nav-solid">
-          Ir a Contacto &rarr;
+        <a href="#" class="btn-nav btn-nav-solid" data-page="inicio">
+          Volver a Inicio &rarr;
         </a>
       </nav>
     </main>
@@ -4572,9 +4802,8 @@ ${SITE_FOOTER_CSS}
             <p style="font-size: 0.95rem; color: #2D3E52; margin-bottom: 12px;">
               También podés escribirnos directamente a nuestra casilla editorial:
             </p>
-            <!-- TODO: reemplazar [COMPLETAR] por la dirección de email oficial -->
-            <a href="mailto:[COMPLETAR]?subject=Consulta%20SCOUTEAR" class="btn-direct-mail">
-              Escribir a [COMPLETAR]
+            <a href="mailto:revistascoutear@gmail.com?subject=Consulta%20SCOUTEAR" class="btn-direct-mail">
+              Escribir a revistascoutear@gmail.com
             </a>
           </div>
 
@@ -4583,14 +4812,8 @@ ${SITE_FOOTER_CSS}
               Redes sociales
             </h3>
             <div class="grid-redes">
-              <!-- TODO: reemplazar [COMPLETAR] por la URL de Instagram de SCOUTEAR -->
-              <a href="[COMPLETAR]" target="_blank" rel="noopener" class="btn-social">Instagram</a>
-              <!-- TODO: reemplazar [COMPLETAR] por la URL de Spotify de SCOUTEAR -->
-              <a href="[COMPLETAR]" target="_blank" rel="noopener" class="btn-social">Spotify</a>
-              <!-- TODO: reemplazar [COMPLETAR] por la URL de TikTok de SCOUTEAR -->
-              <a href="[COMPLETAR]" target="_blank" rel="noopener" class="btn-social">TikTok</a>
-              <!-- TODO: reemplazar [COMPLETAR] por la URL de YouTube de SCOUTEAR -->
-              <a href="[COMPLETAR]" target="_blank" rel="noopener" class="btn-social">YouTube</a>
+              <a href="https://www.instagram.com/scoutear_revista/" target="_blank" rel="noopener" class="btn-social">Instagram</a>
+              <a href="https://www.youtube.com/channel/UCysdUHHjwsV3RuZhrVO3-cA" target="_blank" rel="noopener" class="btn-social">YouTube</a>
             </div>
           </div>
         </aside>
@@ -4632,13 +4855,11 @@ ${SITE_FOOTER_CSS}
       </section>
 
       <nav class="nav-acciones" aria-label="Navegación de página">
-        <!-- TODO: reemplazar por la URL de la página «Sobre nosotros» en Google Sites -->
-        <a href="#" target="_top" class="btn-nav btn-nav-outline">
+        <a href="#" class="btn-nav btn-nav-outline" data-page="sobre-nosotros">
           &larr; Volver a Sobre nosotros
         </a>
 
-        <!-- TODO: reemplazar por la URL de la página «Inicio» en Google Sites -->
-        <a href="#" target="_top" class="btn-nav btn-nav-solid">
+        <a href="#" class="btn-nav btn-nav-solid" data-page="inicio">
           Volver a Inicio &rarr;
         </a>
       </nav>
@@ -4655,8 +4876,7 @@ ${SITE_FOOTER_HTML}
       var asunto = document.getElementById('asunto').value;
       var mensaje = document.getElementById('mensaje').value;
 
-      // TODO: reemplazar [COMPLETAR] por la dirección de email oficial
-      var emailDestino = "[COMPLETAR]";
+      var emailDestino = "revistascoutear@gmail.com";
 
       var subjectEncoded = encodeURIComponent("[" + asunto + "] Contacto de " + nombre);
       var bodyEncoded = encodeURIComponent("Nombre: " + nombre + "\\n\\nMensaje:\\n" + mensaje);
